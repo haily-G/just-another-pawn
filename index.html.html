@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#241e19"><title>감정 대상: Just Another Pawn</title><style>:root{color-scheme:dark;--bg:#211d19;--panel:#2d2722;--panel2:#373029;--line:#514439;--ink:#eee5d4;--muted:#b6a892;--accent:#e3c68b;--gold:#ad8e57;--good:#a9c7a5;--bad:#e4a197;--paper:#e5d4a7;--shadow:#0b08075c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0,#49392b 0,#26201b 42%,#1e1916 100%);color:var(--ink);font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:14px;line-height:1.55;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;color:var(--ink);background:#3a3027;border:1px solid #665341;border-radius:6px;padding:10px 15px;transition:background .15s,border .15s}button:hover:not(:disabled){background:#4a3a2d;border-color:#a48b56}button:disabled{opacity:.4;cursor:not-allowed}button:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid #f7db9a;outline-offset:3px}button.primary{background:#d9b97b;color:#2e2419;border-color:#e5c88e;font-weight:750}button.primary:hover{background:#eed4a0}button.danger{color:#e5b4a8;border-color:#795043}button.small{padding:6px 9px;font-size:12px}button.selected{border-color:#d2b579;color:#e9cf92;background:#51402b}input,select{min-width:0;border:1px solid #655440;background:#211d1a;color:var(--ink);border-radius:5px;padding:10px 12px}input[type=number]{width:100%;font-variant-numeric:tabular-nums}a{color:var(--accent)}h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:650}h1{font-size:24px;letter-spacing:.07em}h2{font-size:20px;margin-bottom:10px}h3{font-size:15px}small,.muted{color:var(--muted)}.money{font-variant-numeric:tabular-nums;font-weight:700;color:var(--accent)}.negative{color:var(--bad)}.positive{color:var(--good)}.nowrap{white-space:nowrap}.eyebrow{font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:650}.frame{max-width:1500px;margin:auto;padding:0 26px 28px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 0 15px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:baseline;gap:12px;min-width:0}.brand h1{font-size:clamp(17px,2.3vw,24px);letter-spacing:.015em;overflow-wrap:anywhere}.brand span{font-family:Georgia,serif;color:var(--muted);font-style:italic;font-size:15px}.head-actions{display:flex;gap:6px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:1.05fr 1.15fr 1.35fr 1fr;gap:1px;border:1px solid var(--line);background:var(--line);border-radius:9px;overflow:hidden;margin:17px 0}.stat{background:#2c251f;padding:12px 16px;min-width:0}.stat label{font-size:11px;color:var(--muted);display:block}.stat strong{font-size:21px;font-variant-numeric:tabular-nums}.stat .status{font-size:14px}.meter{height:5px;margin-top:8px;border-radius:3px;background:#1c1713;overflow:hidden}.meter>i{display:block;height:100%;background:#c5a165;transition:width .15s}.nav{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}.nav button{padding:9px 16px}.nav button.selected{background:#d9b97b;color:#2b2117;font-weight:700}.card{background:linear-gradient(145deg,#322a24,#29231e);border:1px solid var(--line);border-radius:10px;box-shadow:0 7px 18px var(--shadow);padding:20px;min-width:0}.workspace{display:grid;grid-template-columns:minmax(220px,.88fr) minmax(0,2.15fr) minmax(255px,.98fr);gap:14px;align-items:start}.stack{display:grid;gap:14px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.between{justify-content:space-between}.heading{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:11px}.heading h2,.heading h3{margin:0}.pill{font-size:11px;padding:4px 8px;border-radius:4px;background:#46392b;color:#e0c28b;border:1px solid #6c533b}.customer-info{display:grid;gap:12px}.persona{font-size:20px;font-weight:700}.speech{background:#47392c;border-left:3px solid #a78956;padding:15px;color:#f1e3cc;border-radius:0 5px 5px 0}.price{font-size:25px;color:var(--accent);font-variant-numeric:tabular-nums;font-weight:750}.tools{display:flex;gap:6px;margin:10px 0}.tools button{flex:1;padding:9px 8px}.artifact-wrap{position:relative;background:#31271e;border-radius:8px;overflow:hidden;border:1px solid #786147}.artifact{display:block;width:100%;height:auto;touch-action:none;aspect-ratio:900/560;cursor:crosshair}.caption{padding:9px 4px;color:var(--muted);font-size:12px}.findings{margin:0;padding-left:20px;display:grid;gap:9px;color:#e3d0a7}.quote{background:#22201b;border:1px solid #584937;border-radius:6px;padding:14px;margin-bottom:13px}.formlabel{display:grid;gap:6px;margin:12px 0;color:var(--muted)}.actions{display:grid;gap:8px}.dialogue{min-height:46px;color:#dcc9aa}.empty{text-align:center;color:var(--muted);padding:28px 10px}.ledger-mini{font-size:12px;display:grid;gap:7px}.ledger-mini div{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #4f4034;padding-top:8px}.notification{padding:9px 13px;margin-bottom:12px;background:#4f422d;color:#f5dc9a;border:1px solid #88704a;border-radius:6px}.notification.error{background:#4b302b;color:#f3b9aa;border-color:#835349}.intro{max-width:790px;margin:36px auto}.scene{border:1px solid #5e4a35;background:linear-gradient(160deg,#433225,#26201b);border-radius:10px;overflow:hidden;padding:32px;min-height:250px}.sign{margin:0 auto 22px;background:#241e17;border:3px double #a88b57;color:#eed5a0;max-width:360px;text-align:center;padding:26px 15px;font-family:Georgia,"Batang",serif;font-size:43px;letter-spacing:.24em;box-shadow:0 8px 25px #0008}.paper{background:radial-gradient(ellipse at 30% 20%,#f2e1b1,#e3c98f 95%);color:#3a2e20;border:1px solid #9d8052;padding:26px 32px;border-radius:3px;box-shadow:0 5px 14px #0005;line-height:1.8}.paper h2{font-family:Georgia,"Batang",serif;border-bottom:1px solid #b39b69;padding-bottom:10px}.paper .muted{color:#786849}.paper p{white-space:pre-line}.paper input{background:#f4e8c8;color:#2e251a;border:1px solid #a18455}.handwritten{font-family:"Nanum Pen Script","Batang",Georgia,serif;transform:rotate(-.15deg);line-height:1.9}.manual p{margin:0 0 12px}.manual p:last-child{margin:0}.intro-buttons{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}.contract{display:grid;grid-template-columns:110px 1fr;gap:0}.contract dt,.contract dd{border-bottom:1px solid #bba272;padding:11px 0;margin:0}.contract dt{font-weight:700}.noticeboard{display:grid;gap:15px}.warning-paper{max-width:480px;margin:0 auto;text-align:center}.warning-char{display:flex;justify-content:center;gap:27px;margin:20px 0;font:62px Georgia,serif;letter-spacing:4px}.warning-char span{position:relative}.warning-char span.crossed:after{content:'×';position:absolute;color:#a32320;font:100px Georgia,serif;left:-7px;top:-25px;line-height:1}.desk-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.shelf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.inventory-list{display:grid;gap:10px}.stock{display:grid;grid-template-columns:1fr auto;gap:10px;border:1px solid #5b4b3d;background:#29231e;padding:13px;border-radius:7px}.stock h3{font-size:15px}.stock .price-form{display:flex;gap:5px;grid-column:1/-1}.stock input{flex:1}.slots{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0}.slot{width:16px;height:16px;background:#1d1915;border:1px solid #63513c;border-radius:3px}.slot.filled{background:#bd9a5f}.dictionary{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2.25fr);gap:15px}.book-index{display:grid;gap:7px;max-height:590px;overflow:auto}.book-index input{width:100%;position:sticky;top:0}.book-index button{text-align:left}.dict-page{min-height:380px;position:relative}.dict-page.torn{clip-path:polygon(0 0,100% 0,100% 85%,96% 88%,98% 90%,91% 94%,93% 97%,80% 100%,0 100%)}.dict-page dl{display:grid;grid-template-columns:105px 1fr;gap:0;margin:18px 0}.dict-page dt,.dict-page dd{margin:0;padding:11px 0;border-bottom:1px solid #c2ab7b}.dict-page dt{font-weight:bold}.dict-page .scribble{color:#805342;font-family:Georgia,"Batang",serif;font-style:italic;transform:rotate(-2deg);margin:22px 15px}.scale-visual{height:245px;position:relative;background:radial-gradient(ellipse,#47382b,#28211b);border:1px solid #6c563f;border-radius:8px;overflow:hidden}.scale-post{width:16px;height:176px;background:linear-gradient(to right,#65533c,#dbc08a,#6c5337);position:absolute;left:calc(50% - 8px);top:31px;border-radius:8px}.scale-base{position:absolute;bottom:22px;left:calc(50% - 67px);width:134px;height:17px;background:linear-gradient(#c7a76d,#665033);border-radius:18px 18px 4px 4px}.scale-beam{position:absolute;left:17%;right:17%;top:55px;height:7px;border-radius:5px;background:linear-gradient(#e2c184,#917143);transform-origin:center;transition:transform .22s}.pan{position:absolute;top:5px;width:38%;height:128px}.pan.left{left:-9%}.pan.right{right:-9%}.pan:before,.pan:after{content:'';position:absolute;width:1px;height:91px;background:#c0a271;top:0;transform-origin:top}.pan:before{left:50%;transform:rotate(26deg)}.pan:after{right:50%;transform:rotate(-26deg)}.plate{position:absolute;bottom:25px;left:0;right:0;height:13px;border-radius:0 0 75% 75%;background:linear-gradient(#eac78b,#987544);box-shadow:0 4px 7px #0006}.pan-name{position:absolute;bottom:35px;left:0;right:0;text-align:center;font-size:12px;color:#eddfc2}.beads{color:#a7c5a1;line-height:1.1;letter-spacing:2px;max-height:55px;overflow:hidden}.money-table{width:100%;border-collapse:collapse}.money-table td,.money-table th{padding:11px 9px;text-align:left;border-bottom:1px solid #514236}.money-table td:last-child,.money-table th:last-child{text-align:right}.order-row{display:grid;grid-template-columns:1fr 95px;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.finish{max-width:740px;margin:50px auto;text-align:center;padding:36px}.finish h2{font-size:31px;font-family:Georgia,"Batang",serif}.footer{margin-top:25px;color:#9f8e73;font-size:11px;text-align:center}.hint{color:#c8b49a;font-size:12px}.wait-icon{font-size:42px;color:#c7a977;font-family:serif}.wait-card{min-height:310px;display:grid;align-content:center;justify-items:center;text-align:center;gap:16px}.checks{display:grid;gap:8px}.checks div{border:1px solid #856d45;border-radius:4px;padding:8px;color:#4d402d}
+@media(max-width:1060px){.workspace{grid-template-columns:minmax(0,1.6fr) minmax(245px,1fr)}.workspace>.customer-info{grid-column:1/-1;grid-template-columns:1fr 2fr;align-items:center}.customer-info .speech{grid-row:span 2}.workspace>.customer-info .ledger-mini{display:none}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:680px){.frame{padding:0 12px 18px}.head{align-items:flex-start;flex-direction:column;padding:12px 0}.brand{gap:8px;flex-wrap:wrap}.brand span{font-size:13px}.head-actions button{font-size:11px;padding:6px 9px}.stats{grid-template-columns:1fr 1fr;margin:11px 0}.stat{padding:8px 12px}.stat strong{font-size:19px}.nav{gap:5px}.nav button{padding:8px 10px;font-size:12px}.workspace,.desk-grid,.shelf-grid,.dictionary{grid-template-columns:1fr}.workspace>.customer-info{grid-column:auto;grid-template-columns:1fr}.workspace>.customer-info .speech{grid-row:auto}.card{padding:14px}.intro{margin:18px auto}.scene{padding:18px}.paper{padding:17px 18px}.contract{grid-template-columns:80px 1fr}.dict-page dl{grid-template-columns:85px 1fr}.book-index{max-height:180px}.scale-visual{height:225px}.finish{margin:20px auto;padding:22px}.stock{grid-template-columns:1fr auto}.order-row{grid-template-columns:1fr 75px}}
+.scale-object{width:64px;height:42px;display:block;margin:0 auto;object-fit:cover;border-radius:4px}.book-index #dict-index{display:grid;gap:5px}.book-index #dict-index button{text-align:left}
+.archive{margin-top:7px;font-size:12px;color:var(--muted)}.archive summary{cursor:pointer;color:var(--accent)}.archive ul{margin:6px 0;padding-left:18px}
+
+/* Chapter 1: activity is distinct from the cash ledger. */
+.activity-card{grid-column:1/-1}
+.activity-list{display:grid;gap:0;margin-top:10px}
+.activity-row{display:grid;grid-template-columns:100px 70px minmax(0,1fr);gap:10px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0;font-size:13px;line-height:1.55}
+.activity-row:last-child{border-bottom:0}
+.activity-row time,.activity-kind{color:var(--muted);font-size:12px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.activity-row.customer-declined .activity-kind{color:#e2a09a;font-weight:bold}
+.activity-row.buy .activity-kind,.activity-row.sell .activity-kind{color:#b0c7a2}
+.activity-page .activity-row{padding:12px 0}
+.warning-explain{margin:12px 0;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+.warning-explain p:last-child{font-weight:700;color:var(--ink)}
+.phone-scene{max-width:650px;margin:auto;padding:26px;min-height:300px}
+.phone-script{display:grid;gap:22px;margin:26px 0}
+.phone-narration{font-style:italic;color:var(--muted);line-height:1.7}
+.phone-line{border-left:2px solid var(--line);padding:4px 0 4px 16px;line-height:1.8}
+.phone-line span{font-size:12px;color:var(--muted);font-weight:bold}
+.phone-line p{margin-top:5px}
+.finish-actions{justify-content:center;flex-wrap:wrap}
+.pending-orders{margin:20px auto 0;padding:14px;border:1px solid var(--line);max-width:400px;text-align:left}
+@media(max-width:600px){.activity-row{grid-template-columns:1fr auto;gap:4px 10px}.activity-row>span:last-child{grid-column:1/-1}.phone-scene{padding:18px}.phone-script{gap:18px}}
+</style></head>
+<body><div id="app"></div><input type="file" id="file" accept=".json,application/json" hidden><script>const PawnData=(()=>{
+const CONFIG={opening:600,closing:1080,rate:4,dailyVisitorRanges:{1:[5,5],2:[6,8],3:[6,8],4:[7,10]},cashStart:2000000,storage:6,display:12,contractDays:30,lastDay:4,idleLogInterval:[30,60],warningLimit:3,salary:50000,haggleLimit:3,qualityStep:.2,qualityFloor:.2,fakeDemand:.35};
+const templates=[
+['ring','은제 반지','장신구',1,2,45000,130000,'S925','은빛 안쪽에 S925 각인.','ring','#c9c6b9'],
+['pendant','홍옥 목걸이','장신구',1,3,80000,230000,'YH','고리 밑 YH 각인, 짙고 고른 붉은 색.','pendant','#9a453b'],
+['brooch','백합 브로치','장신구',1,3,65000,190000,'LIL','받침에 LIL 제조 각인.','brooch','#c5ab62'],
+['pocket','황동 회중시계','시계',1,5,100000,270000,'A17','뒷판에 A17 각인과 정교한 테두리.','pocket','#bd975a'],
+['wrist','청림 손목시계','시계',1,4,120000,340000,'CL','문자판 아래 CL 로고.','wrist','#adaeab'],
+['compass','항해용 나침반','금속 공예',1,4,65000,180000,'N08','바깥 테두리 N08 각인.','compass','#bf9a55'],
+['spoon','은제 찻숟가락','금속 공예',1,3,35000,105000,'S800','손잡이에 S800 각인.','spoon','#b7b9b3'],
+['camera','필름 사진기','광학기기',2,9,160000,420000,'LUX','렌즈 아래 LUX 각인.','camera','#858b88'],
+['radio','목재 라디오','전자기기',4,15,130000,330000,'R27','다이얼 옆 R27 각인.','radio','#855333'],
+['gramophone','소형 축음기','전자기기',4,18,260000,620000,'V08','받침 밑 V08 각인.','gramophone','#b68c4d'],
+['book','초판 시집','고서',1,5,70000,260000,'印一','표지의 초판 인장 印一.','book','#4a685e'],
+['document','오래된 계약 문서','기록물',1,2,45000,165000,'青印','하단에 청색 인장 青印.','paper','#cdb78c'],
+['map','옛 지도','기록물',1,2,90000,240000,'M03','지도 우측 하단 M03 인쇄.','map','#c6b58a'],
+['vase','청화백자 화병','도자기',2,10,160000,460000,'白山','밑단 백산(白山) 인장과 푸른 꽃.','vase','#d0d9cf'],
+['cup','백자 찻잔','도자기',1,4,45000,145000,'月','받침 부분 月 인장.','cup','#cbd9cb'],
+['doll','도자기 인형','인형',2,7,85000,250000,'D12','치마 밑단 D12 각인.','doll','#bea597'],
+['painting','작은 풍경화','예술품',2,6,95000,360000,'HS','그림 하단 HS 서명.','painting','#9d9d62'],
+['seal','옥 인장','공예품',1,5,80000,280000,'玉','인장 하단 玉 글자.','seal','#799b87']
+].map(([id,name,category,size,weight,low,high,mark,feature,shape,color],i)=>({id,name,category,size,weight,low,high,mark,feature,shape,color,torn:['document','gramophone'].includes(id),note:['map','doll','book'].includes(id)?['같은 표식이라도 전부 같은 값은 아니다.','이 페이지는 누가 먼저 봤지?','무게만 믿지 말 것.'][i%3]:null}));
+const catalog=[
+{id:'cabinet',name:'소형 수납장',desc:'보관 공간 +6칸',target:'storage',slots:6,price:200000},
+{id:'shelf',name:'대형 진열장',desc:'진열 공간 +12칸',target:'display',slots:12,price:500000},
+{id:'glass',name:'유리 진열장',desc:'진열 공간 +8칸',target:'display',slots:8,price:800000}
+];
+const note='오, 무사히 찾아왔네?\n\n일단 채용이야. 면접은 딱히 필요 없을 것 같아서.\n\n계약서는 옆에 있으니까 읽어보고 서명해. 운영지침은 책상 서랍에 넣어뒀으니 그것도 읽어보고.\n\n난 좀 바쁜 몸이라 말이지. 그럼 오늘 하루 잘 부탁할게.\n\n— 사장';
+const manual=[
+'열 시에 열고 여섯 시에 닫으면 돼. 시간은 계약서에도 적어뒀으니 잘 알겠지? 근무 중에는 가능한 한 자리를 비우지 말고.\nP.S. 배달 음식 시켜도 돼. 환기만 잘한다면.',
+'물건을 팔러 오는 손님이 있으면 일단 물건부터 잘 살펴봐. 멀쩡해 보인다고 다 멀쩡한 물건은 아니거든. 가짜를 비싸게 사들이면 곤란하잖아?',
+'가격은 알아서 정해. 흥정을 좀 해도 좋고, 영 마음에 안 드는 거래라면 거절해도 좋아. 손님이 그 사람 하나뿐인 것도 아니니까.',
+'사들인 물건은 수납장에 넣어 두거나 매대에 올려놔. 거기에 진열된 물품만 손님들이 사갈 수 있거든. 판매가를 적을 때는 책상에 있는 라벨기를 쓰면 돼. 사용법은 그리 어렵지 않을 거야. 자리가 부족하면 있는 것부터 좀 팔아봐.',
+'장사에 쓸 돈은 금고에 넣어뒀어. 당신 돈이랑 헷갈리지는 않을 거라 믿는데.',
+'필요한 물건이 있으면 카탈로그를 뒤져봐. 수납장이든 감정 도구든 필요한 걸 골라서 퇴근 전에 요청서를 적어둬. 다음 날이면 와 있을 거야. 설치도 되어 있을 테니 신경 쓸 필요 없어.',
+'장사를 마쳤으면 거래 내역이랑 남은 돈을 확인하고 퇴근해. 뒷정리를 두고 갈 정도로 게으른 사람은 아니겠지?'
+];
+// Plain atmosphere only. This pool never affects visitor or item rolls.
+const idleLogs=[
+'고양이 한 마리가 입구를 빤히 쳐다보다가 갔다.',
+'가게 앞을 지나던 학생들이 진열장을 기웃거렸다.',
+'벽시계의 초침 소리가 유난히 크게 들린다.',
+'햇빛이 진열장 유리에 반사된다.',
+'골목에서 배달 오토바이 소리가 들렸다.',
+'지나가던 행인이 영업시간을 확인하고 떠났다.',
+'밖에서 누군가 재채기를 했다.',
+'가게 앞을 지나가는 발소리가 들렸다.',
+'바깥에서 누군가의 말소리가 들리다가 멀어졌다.',
+'진열장 유리에 작은 먼지가 앉아 있다.',
+'가게 밖에서 자전거 벨 소리가 들렸다.',
+'지나가던 차가 잠시 길가에 멈췄다가 출발했다.',
+'길 건너편 가게의 문이 열렸다.',
+'창가에 놓인 종이 위로 햇빛이 비친다.',
+'골목을 지나가는 사람들이 이야기를 나눈다.',
+'창문 너머로 구름이 천천히 지나간다.'
+];
+const phoneLines=[
+{kind:'narration',text:'마감 정산을 끝마칠 즈음, 전화벨이 울렸다.'},
+{kind:'speech',text:'"여보세요? 나야, 사장."'},
+{kind:'speech',text:'"일은 좀 할 만해? 혼자서 안 울고 씩씩하네~"'},
+{kind:'narration',text:'전화기 너머에서 가벼운 웃음소리가 들려왔다.'},
+{kind:'speech',text:'"내일은 나도 가게에 좀 들를까 하거든. 이참에 얼굴 좀 보자고."'},
+{kind:'speech',text:'"뭐, 긴장할 건 없고. 평소처럼 출근하면 돼."'}
+];
+const people=['회색 코트의 손님','동네 주민','안경을 쓴 손님','오래된 가방을 든 손님','직장인','모자를 눌러쓴 손님','산책 나온 노인','학생','낡은 우산을 든 손님','단골로 보이는 손님'];
+const condition=[{id:'good',name:'양호',visible:'전체적으로 깨끗하고 형태가 잘 보존되어 있다.',factor:1},{id:'used',name:'사용감',visible:'표면에 오랜 사용감과 작은 얼룩이 있다.',factor:.77},{id:'damaged',name:'손상',visible:'모서리나 표면이 조금 닳아 있다.',factor:.52}];
+return {CONFIG,templates,catalog,note,manual,people,condition,idleLogs,phoneLines};
+})();
+if(typeof module!=='undefined')module.exports=PawnData;
+
+const PawnEngine=(()=>{
+const D=typeof PawnData!=='undefined'?PawnData:require('./data'),C=D.CONFIG;
+const template=id=>D.templates.find(t=>t.id===id);
+const rand=s=>{s.rng=(Math.imul(s.rng,1664525)+1013904223)>>>0;return s.rng/4294967296};
+const between=(s,a,b)=>a+Math.floor(rand(s)*(b-a+1)),pick=(s,a)=>a[between(s,0,a.length-1)],money=n=>Math.max(1000,Math.round(n/1000)*1000);
+const integer=n=>Number.isSafeInteger(n)&&n>0, clone=o=>JSON.parse(JSON.stringify(o));
+function fresh(seed=Date.now()){return {version:3,appraisalRules:2,rng:Number(seed)>>>0,idleRng:(Number(seed)^0x9e3779b9)>>>0,id:0,name:'',intro:0,day:1,phase:'INTRO',minute:C.opening,nextAt:null,dailyVisitorCount:0,visitorSchedule:[],visitedCustomerIds:[],eventVisits:[],paused:false,cash:C.cashStart,facilities:{storage:C.storage,display:C.display},inventory:[],customer:null,orders:[],ledger:[],warnings:0,processed:[],history:[],people:[],visits:0,delivery:[],warningNote:false,openingCash:C.cashStart,activityLog:[],nextIdleLogAt:null,usedDailyLogIds:[],idleLogCount:0,phoneEventProgress:0,phoneComplete:false,chapterComplete:false,legacyArchive:false,legacyLogIncomplete:false}}
+const id=(s,p)=>p+(++s.id);
+function sign(s,name){if(s.phase!=='INTRO'||s.intro!==2||typeof name!=='string'||!name.trim()||name.trim().length>24)return false;s.name=name.trim();s.intro=3;return true}
+function nextIntro(s){if(s.phase!=='INTRO'||s.intro===2||s.intro>=5)return false;s.intro++;return true}
+// Fix the whole day's count and unique arrival minutes at opening. No trade result changes them.
+const rangeForDay=day=>C.dailyVisitorRanges[day]||[0,0];
+function sampleMinutes(s,n,first=C.opening,excluded=[]){
+ const pool=Array.from({length:Math.max(0,C.closing-first)},(_,k)=>first+k).filter(m=>!excluded.includes(m));
+ n=Math.min(n,pool.length);
+ for(let k=0;k<n;k++){const j=between(s,k,pool.length-1);[pool[k],pool[j]]=[pool[j],pool[k]]}
+ return pool.slice(0,n).sort((a,b)=>a-b);
+}
+function refreshNext(s){s.nextAt=s.visitorSchedule.find(v=>!s.visitedCustomerIds.includes(v.id))?.minute??null}
+function planDay(s){
+ const [lo,hi]=rangeForDay(s.day),count=between(s,lo,hi);
+ s.visitorSchedule=sampleMinutes(s,count).map((minute,k)=>({id:'d'+s.day+'-v'+(k+1),minute}));
+ s.dailyVisitorCount=s.visitorSchedule.length;s.visitedCustomerIds=[];s.eventVisits=[];s.visits=0;refreshNext(s);
+}
+// Separate random stream and IDs: atmosphere cannot influence any gameplay roll.
+function idleRand(s){s.idleRng=(Math.imul(s.idleRng,1664525)+1013904223)>>>0;return s.idleRng/4294967296}
+function idleInterval(s){const [lo,hi]=C.idleLogInterval;return lo+Math.floor(idleRand(s)*(hi-lo+1))}
+function initIdle(s,from=C.opening){s.usedDailyLogIds=[];s.idleLogCount=0;s.nextIdleLogAt=Math.ceil(from)+idleInterval(s)}
+function addActivity(s,row){if(s.activityLog.some(l=>l.id===row.id))return;s.activityLog.push(row)}
+function advanceIdleLogs(s,to){
+ while(s.nextIdleLogAt!==null&&s.nextIdleLogAt<=to&&s.nextIdleLogAt<C.closing){
+  const at=s.nextIdleLogAt;let pool=D.idleLogs.map((_,i)=>i).filter(i=>!s.usedDailyLogIds.includes(i));
+  if(!pool.length){s.usedDailyLogIds=[];pool=D.idleLogs.map((_,i)=>i)}
+  const k=pool[Math.floor(idleRand(s)*pool.length)];s.usedDailyLogIds.push(k);
+  addActivity(s,{id:'d'+s.day+'-idle'+(++s.idleLogCount),day:s.day,minute:at,type:'idle',text:D.idleLogs[k]});
+  s.nextIdleLogAt=at+idleInterval(s);
+ }
+}
+const won=n=>n.toLocaleString('ko-KR')+'원';
+const objectParticle=name=>(name.charCodeAt(name.length-1)-0xac00)%28?'을':'를';
+function tradeActivity(s,c,type,name,price){
+ const text=type==='buy'?name+objectParticle(name)+' '+won(price)+'에 매입했다.':type==='sell'?name+objectParticle(name)+' '+won(price)+'에 판매했다.':type==='customer-declined'?name+' — 손님이 가격 제안을 거부하고 떠났다. 거래 무산.':name+' — '+(c.type==='seller'?'매입':'판매')+'을 거절했다.';
+ const row={id:'result-'+c.visitId,day:s.day,minute:Math.floor(s.minute),type,name,text,visitId:c.visitId};
+ addActivity(s,row);return row;
+}
+function open(s){if((s.phase==='INTRO'&&s.intro===5&&s.name||s.phase==='OPENING')&&s.day<=C.lastDay){s.phase='IDLE';s.minute=C.opening;s.paused=false;s.openingCash=s.cash;planDay(s);initIdle(s);return true}return false}
+function cap(s,loc){return s.facilities[loc]}
+function used(s,loc){return s.inventory.filter(i=>i.location===loc).reduce((n,i)=>n+template(i.templateId).size,0)}
+const space=(s,loc,t)=>cap(s,loc)-used(s,loc)>=t.size;
+// Hidden quality is a symmetric function of the absolute bead-weight difference.
+const qualityFactor=(weight,standard)=>Math.max(C.qualityFloor,Math.round((1-C.qualityStep*Math.abs(weight-standard))*100)/100);
+const demandFactor=i=>qualityFactor(i.beadWeight,template(i.templateId).weight)*(i.authenticity?1:C.fakeDemand);
+function valueWithWeight(value,weight,standard){return money(value*qualityFactor(weight,standard))}
+// Candidate-first demand check preserves the v0.1.2 purchase behavior.
+function buyerChance(s,stock){return stock.length?(s.visits===0?.26:.54)*stock.reduce((a,i)=>a+demandFactor(i),0)/stock.length:0}
+function makeItem(s,tid){
+ const t=template(tid)||pick(s,D.templates.filter(t=>s.day>=3||t.size<4)),auth=rand(s)<(s.day<=2?.80:.65),cond=pick(s,D.condition),rare=rand(s)<(s.day>=6?.24:.09), base=between(s,t.low,t.high);
+ const weight=Math.max(1,t.weight+(rand(s)<(auth?.65:.4)?0:pick(s,[-3,-2,-1,1,2,3])));
+ const valueBeforeWeight=base*cond.factor*(auth?1:.18+rand(s)*.23)*(rare?1.45:1);
+ const real=valueWithWeight(valueBeforeWeight,weight,t.weight);
+ // Micro marks and tiny flaws physically rendered at these coordinates.
+ const mark=auth?{id:'mark',x:.56+between(s,-2,2)/100,y:.63+between(s,-2,2)/100,r:.075,glyph:t.mark,text:'각인 「'+t.mark+'」을 확인했다.'}:null;
+ const crack=cond.id==='damaged', wear=cond.id==='used';
+ const flaw={id:'surface',x:.43,y:.44,r:.08,glyph:crack?'crack':wear?'scratch':'fine',text:crack?'미세 균열과 표면 손상이 보인다.':wear?'잔흠집과 사용 흔적을 확인했다.':'미세한 표면이 비교적 온전하다.'};
+ flaw.x+=between(s,-2,2)/100;flaw.y+=between(s,-2,2)/100;
+ const material={id:'material',x:.62,y:.43,r:.08,glyph:!auth&&rand(s)<.65?'seam':'grain',text:''};material.text=material.glyph==='seam'?'표면 아래 다른 색의 층과 어색한 접합부가 보인다.':'표면의 재질과 결이 비교적 고르게 이어진다.';
+ // Keep micro-detail locations on the actual object, especially narrow or hollow shapes.
+ const special={ring:[[.56,.68],[.37,.49],[.63,.49]],spoon:[[.52,.69],[.48,.32],[.51,.37]],pendant:[[.55,.63],[.44,.46],[.53,.45]],gramophone:[[.56,.66],[.38,.31],[.41,.35]],doll:[[.54,.64],[.46,.45],[.53,.49]],seal:[[.56,.63],[.43,.44],[.57,.43]]}[t.shape];
+ if(special) [mark,flaw,material].forEach((h,j)=>{if(h){h.x=special[j][0];h.y=special[j][1];h.r=.053}});
+ return {id:id(s,'i'),templateId:t.id,condition:cond.id,authenticity:auth,rarity:rare,valueBeforeWeight,actualValue:real,quality:qualityFactor(weight,t.weight),beadWeight:weight,hotspots:auth?[mark,flaw,material]:[flaw,material],findings:[],weighed:null,history:[],acquiredPrice:null,salePrice:null,acquiredDay:null,location:'counter',anomalyTags:[]};
+}
+function arrive(s,forced){
+ if(s.phase!=='IDLE'||s.paused||s.minute>=C.closing)return false;
+ const visit=s.visitorSchedule.find(v=>!s.visitedCustomerIds.includes(v.id));
+ if(!visit||s.minute<visit.minute)return false;
+ advanceIdleLogs(s,s.minute);
+ const stock=s.inventory.filter(i=>i.location==='display'&&integer(i.salePrice));
+ const candidate=stock.length&&(forced==='buyer'||(!forced&&rand(s)<(s.visits===0?.26:.54)))?pick(s,stock):null;
+ const buy=!!candidate&&(forced==='buyer'||rand(s)<demandFactor(candidate));
+ const returning=s.day>=4&&s.people.length&&rand(s)<.18, name=returning?pick(s,s.people):pick(s,D.people);
+ if(!s.people.includes(name))s.people.push(name);
+ const personality=pick(s,['느긋함','신중함','급한 성격']),urgent=personality==='급한 성격',knowledge=rand(s)<.35,limit=C.haggleLimit;
+ let item,quote,bound;
+ if(buy){item=candidate;bound=money(item.actualValue*(.91+rand(s)*.54));quote=Math.min(item.salePrice,bound,money(item.salePrice*(.78+rand(s)*.21)));}
+ else{item=makeItem(s);const t=template(item.templateId);const belief=knowledge?item.actualValue:Math.max(item.actualValue,t.low*(.7+rand(s)*.55));quote=money(belief*(urgent?.85+rand(s)*.33:1.02+rand(s)*.54));bound=Math.min(quote,money(quote*(urgent?.44+rand(s)*.23:.65+rand(s)*.25)));}
+ s.visitedCustomerIds.push(visit.id);s.visits=s.visitedCustomerIds.length;refreshNext(s);s.customer={id:id(s,'c'),visitId:visit.id,type:buy?'buyer':'seller',name,personality,urgent,knowledge,returning,item:buy?null:item,itemId:item.id,quote,initial:quote,bound,remaining:limit,response:buy?'진열된 이 물건이 마음에 드는데, 이 가격이면 어떨까요?':urgent?'급히 돈이 필요해서요. 이 물건 좀 봐주시겠어요?':'이 물건을 팔고 싶습니다. 얼마쯤 받을 수 있을까요?',beads:0,seen:[],tool:'look'};s.phase='CUSTOMER';return true;
+}
+function itemOf(s){const c=s.customer;return c&&(c.type==='seller'?c.item:s.inventory.find(i=>i.id===c.itemId))}
+function tick(s,seconds){if(s.phase!=='IDLE'||s.paused||!Number.isFinite(seconds)||seconds<=0)return false;const to=Math.min(C.closing,s.nextAt??C.closing,s.minute+seconds*C.rate);advanceIdleLogs(s,to);s.minute=to;if(s.nextAt!==null&&s.nextAt<=to){arrive(s);return true}if(to>=C.closing)close(s);return true}
+function inspect(s,x,y){if(s.phase!=='CUSTOMER'||!Number.isFinite(x)||!Number.isFinite(y))return [];const i=itemOf(s),newly=[];for(const h of i.hotspots){if(Math.hypot((x-h.x),(y-h.y))<=h.r&&!i.findings.includes(h.id)){i.findings.push(h.id);newly.push(h.text);i.history.push({day:s.day,tool:'lens',clue:h.id})}}return newly}
+function beads(s,n){if(s.phase!=='CUSTOMER'||!Number.isInteger(n)||n<0||n>30)return false;s.customer.beads=n;const i=itemOf(s);if(n===i.beadWeight&&i.weighed!==n){i.weighed=n;i.history.push({day:s.day,tool:'scale',beads:n})}return true}
+function weightState(s){const i=itemOf(s);if(!i)return null;return Math.sign(s.customer.beads-i.beadWeight)}
+function recordDictionary(s,tid){if(s.phase!=='CUSTOMER'||!template(tid))return;const i=itemOf(s);if(!i.history.some(h=>h.tool==='dictionary'&&h.template===tid))i.history.push({day:s.day,tool:'dictionary',template:tid})}
+function canTrade(s,price){if(s.phase!=='CUSTOMER'||!s.customer)return '거래 중이 아닙니다.';if(!integer(price)||price>100000000)return '1~100,000,000원 사이의 정수를 입력하세요.';const i=itemOf(s),t=i&&template(i.templateId);if(!t)return '물품을 찾을 수 없습니다.';if(s.customer.type==='seller'){if(price>s.cash)return '사업 자금이 부족합니다.';if(!space(s,'storage',t)&&!space(s,'display',t))return '보관 및 진열 공간이 부족합니다.';}else if(i.location!=='display')return '진열되지 않은 물품입니다.';return ''}
+function finishVisit(s){s.customer=null;s.phase='IDLE';refreshNext(s);if(s.minute>=C.closing)close(s)}
+function transact(s,price){const error=canTrade(s,price);if(error)return {error};const c=s.customer,i=itemOf(s),t=template(i.templateId),seller=c.type==='seller';
+ const row={id:id(s,'l'),day:s.day,type:seller?'buy':'sell',item:i.id,name:t.name,price,cost:seller?price:i.acquiredPrice,profit:seller?0:price-i.acquiredPrice,customer:c.name};
+ if(seller){s.cash-=price;i.acquiredPrice=price;i.acquiredDay=s.day;i.location=space(s,'storage',t)?'storage':'display';i.salePrice=null;s.inventory.push(i);}
+ else{s.cash+=price;s.inventory=s.inventory.filter(x=>x.id!==i.id)}
+ s.ledger.push(row);s.history.push({day:s.day,type:row.type,item:clone(i),price});const activity=tradeActivity(s,c,row.type,t.name,price);finishVisit(s);return {ok:true,row,activity}
+}
+function accept(s){if(!s.customer)return {error:'거래 중이 아닙니다.'};return transact(s,s.customer.quote)}
+function propose(s,price){const error=canTrade(s,price);if(error)return {error};const c=s.customer,seller=c.type==='seller';if(seller?price>=c.bound:price<=c.bound)return transact(s,price);
+ c.remaining--;if(c.remaining<=0){const name=template(itemOf(s).templateId).name;s.history.push({day:s.day,type:'decline',reason:'customer',name,item:clone(itemOf(s))});const activity=tradeActivity(s,c,'customer-declined',name);finishVisit(s);return {declined:true,message:activity.text,activity}}
+ c.quote=seller?Math.max(c.bound,money((c.quote+c.bound+price)/3)):Math.min(c.bound,money((c.quote+c.bound+price)/3));
+ c.response=seller?'그 가격은 어렵겠어요. '+c.quote.toLocaleString('ko-KR')+'원은 어떻습니까?':'조금 비싸네요. '+c.quote.toLocaleString('ko-KR')+'원까지는 낼 수 있어요.';
+ return {counter:true,message:c.response}
+}
+function reject(s){if(s.phase!=='CUSTOMER')return false;const i=itemOf(s);s.history.push({day:s.day,type:'decline',reason:'player',item:clone(i)});tradeActivity(s,s.customer,'player-declined',template(i.templateId).name);finishVisit(s);return true}
+function move(s,itemId,loc){if(!['IDLE','CUSTOMER','CLOSING','OPENING'].includes(s.phase)||!['storage','display'].includes(loc))return false;const i=s.inventory.find(i=>i.id===itemId);if(!i||s.customer?.itemId===itemId||i.location===loc||!space(s,loc,template(i.templateId)))return false;i.location=loc;return true}
+function label(s,itemId,price){if(!['IDLE','CUSTOMER','CLOSING','OPENING'].includes(s.phase)||!integer(price)||price>100000000)return false;const i=s.inventory.find(i=>i.id===itemId);if(!i||s.customer?.itemId===itemId)return false;i.salePrice=price;return true}
+function stats(s,day=s.day){let buy=0,sell=0,orders=0,profit=0;for(const l of s.ledger.filter(l=>l.day===day)){if(l.type==='buy')buy+=l.price;else if(l.type==='sell'){sell+=l.price;profit+=l.profit}else if(l.type==='order')orders+=l.price}return {buy,sell,orders,profit,flow:sell-buy-orders}}
+function close(s){if(s.phase!=='IDLE'||s.customer||s.nextAt!==null||s.minute<C.closing)return false;advanceIdleLogs(s,C.closing);s.nextIdleLogAt=null;s.minute=C.closing;s.phase='CLOSING';if(!s.processed.includes(s.day)){s.processed.push(s.day);if(stats(s).profit<0)s.warnings++;s.warningNote=stats(s).profit<0;}return true}
+function order(s,quantities){if(s.phase!=='CLOSING'||s.warnings>=C.warningLimit)return {error:'지금은 주문할 수 없습니다.'};if(!quantities||typeof quantities!=='object'||Object.keys(quantities).some(k=>!D.catalog.some(c=>c.id===k)))return {error:'잘못된 요청서입니다.'};let total=0,lines=[];for(const c of D.catalog){let q=quantities[c.id]??0;if(!Number.isInteger(q)||q<0||q>9)return {error:'수량은 0~9개입니다.'};if(q){lines.push({id:c.id,quantity:q});total+=c.price*q}}if(!total)return {error:'주문할 품목을 선택하세요.'};if(total>s.cash)return {error:'사업 자금이 부족합니다.'};s.cash-=total;const o={id:id(s,'o'),day:s.day,due:s.day+1,lines,total,delivered:false};s.orders.push(o);s.ledger.push({id:id(s,'l'),day:s.day,type:'order',name:'설비 구매 요청서',price:total,profit:0});return {ok:true,order:o}}
+function nextDay(s){if(s.phase!=='CLOSING')return false;if(s.warnings>=C.warningLimit){s.day++;s.phase='ENDED';s.dailyVisitorCount=0;s.visitorSchedule=[];s.visitedCustomerIds=[];s.eventVisits=[];s.visits=0;s.nextAt=null;return true}if(s.day>=C.lastDay){s.phase='CHAPTER1_PHONE';s.phoneEventProgress=1;return true}s.day++;s.phase='OPENING';s.minute=C.opening;s.delivery=[];s.dailyVisitorCount=0;s.visitorSchedule=[];s.visitedCustomerIds=[];s.eventVisits=[];s.visits=0;s.nextAt=null;for(const o of s.orders.filter(o=>!o.delivered&&o.due<=s.day)){for(const line of o.lines){const c=D.catalog.find(c=>c.id===line.id);s.facilities[c.target]+=line.quantity*c.slots;s.delivery.push(c.name+' × '+line.quantity)}o.delivered=true}return true}
+function advancePhone(s){
+ if(s.phase!=='CHAPTER1_PHONE'||s.phoneComplete)return false;
+ if(s.phoneEventProgress<D.phoneLines.length)s.phoneEventProgress++;
+ else{s.phoneComplete=true;s.chapterComplete=true;s.phase='CHAPTER1_COMPLETE'}
+ return true;
+}
+function encode(s){return JSON.stringify(s)}
+function migrateItem(i,alreadyAppraised){
+ if(!i||!template(i.templateId))return;
+ const t=template(i.templateId);
+ i.quality=qualityFactor(i.beadWeight,t.weight);
+ // v0.1.2 already applied weight depreciation. Preserve that value; never discount twice.
+ i.valueBeforeWeight=alreadyAppraised?i.actualValue/i.quality:i.actualValue;
+ if(!alreadyAppraised)i.actualValue=valueWithWeight(i.valueBeforeWeight,i.beadWeight,t.weight);
+ if(!i.authenticity){
+  i.hotspots=i.hotspots.filter(h=>h.id!=='mark');
+  i.findings=i.findings.filter(h=>h!=='mark');
+  i.history=i.history.filter(h=>h.clue!=='mark');
+ }else{
+  const mark=i.hotspots.find(h=>h.id==='mark');
+  if(mark){mark.glyph=t.mark;mark.text='각인 「'+t.mark+'」을 확인했다.'}
+ }
+}
+function migrateV1(s){
+ // Old saves did not have a full-day schedule. Honour the already arrived count and in-progress quote.
+ const oldNext=s.nextAt,arrived=Math.max(0,Number.isInteger(s.visits)?s.visits:0);
+ const [lo,hi]=s.day>C.lastDay?[7,10]:rangeForDay(s.day),active=['IDLE','CUSTOMER'].includes(s.phase);
+ const pastCount=active||['CLOSING','COMPLETE'].includes(s.phase)?arrived:0;
+ const last=Math.min(C.closing-1,Math.floor(s.minute)),past=Array.from({length:pastCount},(_,k)=>Math.min(last,Math.max(C.opening,last-pastCount+1)+k));
+ let future=[];
+ if(active){
+  const target=Math.max(pastCount,between(s,lo,hi)),need=target-pastCount;
+  const first=Math.max(C.opening,Math.floor(s.minute)+1);
+  if(need&&Number.isInteger(oldNext)&&oldNext>=first&&oldNext<C.closing){future=[oldNext,...sampleMinutes(s,need-1,first,[oldNext])].sort((a,b)=>a-b)}
+  else if(need)future=sampleMinutes(s,need,first);
+ }
+ s.visitorSchedule=[...past,...future].map((minute,k)=>({id:'d'+s.day+'-v'+(k+1),minute}));
+ s.dailyVisitorCount=s.visitorSchedule.length;s.visitedCustomerIds=s.visitorSchedule.slice(0,pastCount).map(v=>v.id);
+ s.eventVisits=[];s.visits=pastCount;refreshNext(s);
+ if(s.customer){
+  s.customer.visitId=s.visitedCustomerIds.at(-1);
+  s.customer.remaining=Math.max(1,Math.min(C.haggleLimit,s.customer.remaining));
+ }
+ // Preserve ledger, purchase prices, cash, and any active negotiation. Apply the new physical rules once.
+ const alreadyAppraised=s.appraisalRules===2;
+ for(const i of s.inventory)migrateItem(i,alreadyAppraised);
+ if(s.customer?.type==='seller')migrateItem(s.customer.item,alreadyAppraised);
+ // Archives preserve historical values; remove obsolete engraving observations.
+ for(const h of s.history){if(h.item&&typeof h.item==='object')migrateItem(h.item,true)}
+ if(s.customer&&!alreadyAppraised){
+  s.customer.remaining=C.haggleLimit;
+  if(s.customer.type==='buyer'){const q=qualityFactor(itemOf(s).beadWeight,template(itemOf(s).templateId).weight);s.customer.bound=money(s.customer.bound*q);s.customer.quote=Math.min(s.customer.quote,s.customer.bound,money(s.customer.quote*q));}
+ }
+ s.appraisalRules=2;s.version=2;return s;
+}
+const validItem=i=>i&&typeof i.id==='string'&&!!template(i.templateId)&&D.condition.some(c=>c.id===i.condition)&&typeof i.authenticity==='boolean'&&integer(i.actualValue)&&Number.isFinite(i.valueBeforeWeight)&&i.valueBeforeWeight>0&&Number.isInteger(i.beadWeight)&&i.beadWeight>=1&&i.beadWeight<=30&&i.quality===qualityFactor(i.beadWeight,template(i.templateId).weight)&&i.actualValue===valueWithWeight(i.valueBeforeWeight,i.beadWeight,template(i.templateId).weight)&&Array.isArray(i.hotspots)&&i.hotspots.length===(i.authenticity?3:2)&&new Set(i.hotspots.map(h=>h?.id)).size===i.hotspots.length&&i.hotspots.every(h=>h&&['mark','surface','material'].includes(h.id)&&typeof h.glyph==='string'&&typeof h.text==='string'&&Number.isFinite(h.x)&&Number.isFinite(h.y)&&Number.isFinite(h.r))&&i.hotspots.some(h=>h.id==='mark')===i.authenticity&&Array.isArray(i.findings)&&i.findings.every(id=>i.hotspots.some(h=>h.id===id))&&Array.isArray(i.history)&&(i.weighed===null||i.weighed===i.beadWeight)&&(i.salePrice===null||integer(i.salePrice));
+function validSchedule(s){
+ if(!Number.isInteger(s.dailyVisitorCount)||s.dailyVisitorCount<0||!Array.isArray(s.visitorSchedule)||s.visitorSchedule.length!==s.dailyVisitorCount||!Array.isArray(s.visitedCustomerIds)||!Array.isArray(s.eventVisits)||s.visits!==s.visitedCustomerIds.length)return false;
+ const plan=s.visitorSchedule,seen=s.visitedCustomerIds;
+ if(!plan.every((v,k)=>v&&v.id==='d'+s.day+'-v'+(k+1)&&Number.isInteger(v.minute)&&v.minute>=C.opening&&v.minute<C.closing&&(k===0||v.minute>plan[k-1].minute)))return false;
+ if(seen.length>plan.length||!seen.every((v,k)=>v===plan[k].id&&plan[k].minute<=s.minute))return false;
+ if(s.nextAt!==(plan[seen.length]?.minute??null))return false;
+ if(s.phase==='CUSTOMER'&&s.customer?.visitId!==seen.at(-1))return false;
+ return true;
+}
+function migrateV2(s){
+ s.version=3;s.idleRng=(s.rng^0x9e3779b9)>>>0;s.activityLog=[];s.nextIdleLogAt=null;s.usedDailyLogIds=[];s.idleLogCount=0;
+ s.phoneEventProgress=0;s.phoneComplete=false;s.chapterComplete=false;s.legacyArchive=false;s.legacyLogIncomplete=s.day>1||s.visits>0||s.minute>C.opening;
+ if(s.day>C.lastDay&&s.phase!=='ENDED'){
+  // Never fabricate a rollback of purchases/deliveries. Preserve older out-of-scope saves as exports.
+  s.legacyArchive=true;s.legacyPhase=s.phase;s.legacyCustomer=s.customer;s.customer=null;s.phase='LEGACY_ARCHIVE';
+ }else if(['IDLE','CUSTOMER'].includes(s.phase))initIdle(s,s.minute);
+ return s;
+}
+function validActivity(s){
+ const n=D.phoneLines.length, types=['idle','buy','sell','customer-declined','player-declined'];
+ if(s.phase==='CHAPTER1_PHONE'&&(s.day!==C.lastDay||s.warnings>=C.warningLimit||!s.processed.includes(s.day)||s.phoneEventProgress<1||s.phoneComplete||s.chapterComplete))return false;
+ if(s.phase==='CHAPTER1_COMPLETE'&&(s.day!==C.lastDay||s.warnings>=C.warningLimit||!s.processed.includes(s.day)||s.phoneEventProgress!==n||!s.phoneComplete||!s.chapterComplete))return false;
+ if(!['CHAPTER1_PHONE','CHAPTER1_COMPLETE'].includes(s.phase)&&(s.phoneEventProgress!==0||s.phoneComplete||s.chapterComplete))return false;
+ if(s.phase==='LEGACY_ARCHIVE'?!s.legacyArchive:s.legacyArchive)return false;
+ if(s.day>C.lastDay&&!['ENDED','LEGACY_ARCHIVE'].includes(s.phase))return false;
+ return Number.isInteger(s.phoneEventProgress)&&s.phoneEventProgress>=0&&s.phoneEventProgress<=n&&typeof s.phoneComplete==='boolean'&&typeof s.chapterComplete==='boolean'&&typeof s.legacyArchive==='boolean'&&typeof s.legacyLogIncomplete==='boolean'&&
+ Number.isInteger(s.idleRng)&&s.idleRng>=0&&s.idleRng<=4294967295&&Number.isInteger(s.idleLogCount)&&s.idleLogCount>=0&&Array.isArray(s.usedDailyLogIds)&&new Set(s.usedDailyLogIds).size===s.usedDailyLogIds.length&&s.usedDailyLogIds.every(k=>Number.isInteger(k)&&k>=0&&k<D.idleLogs.length)&&
+ (['IDLE','CUSTOMER'].includes(s.phase)?Number.isInteger(s.nextIdleLogAt)&&s.nextIdleLogAt>=s.minute&&s.nextIdleLogAt<=C.closing+C.idleLogInterval[1]:s.nextIdleLogAt===null)&&
+ Array.isArray(s.activityLog)&&new Set(s.activityLog.map(l=>l?.id)).size===s.activityLog.length&&s.activityLog.every((l,k,a)=>l&&typeof l.id==='string'&&types.includes(l.type)&&typeof l.text==='string'&&Number.isInteger(l.day)&&l.day>=1&&l.day<=s.day&&Number.isInteger(l.minute)&&l.minute>=C.opening&&l.minute<C.closing&&(!k||l.day>a[k-1].day||l.day===a[k-1].day&&l.minute>=a[k-1].minute));
+}
+function decode(str){let s=JSON.parse(str);if(s?.version===1)s=migrateV1(s);if(s?.version===2)s=migrateV2(s);if(!s||s.version!==3||s.appraisalRules!==2||!validSchedule(s)||typeof s.name!=='string'||s.name.length>24||!Number.isInteger(s.intro)||s.intro<0||s.intro>5||!Number.isSafeInteger(s.id)||s.id<0||!Array.isArray(s.people)||!Array.isArray(s.delivery)||!['INTRO','OPENING','IDLE','CUSTOMER','CLOSING','ENDED','CHAPTER1_PHONE','CHAPTER1_COMPLETE','LEGACY_ARCHIVE'].includes(s.phase)||!Number.isSafeInteger(s.cash)||s.cash<0||!Number.isInteger(s.day)||s.day<1||s.day>8||!Number.isFinite(s.minute)||s.minute<C.opening||s.minute>C.closing||!Array.isArray(s.inventory)||!Array.isArray(s.ledger)||!Array.isArray(s.orders)||!Array.isArray(s.processed)||!Array.isArray(s.history)||!Number.isInteger(s.warnings)||s.warnings<0||s.warnings>3||!Number.isInteger(s.rng)||s.rng<0||s.rng>4294967295||!s.facilities||!['storage','display'].every(k=>Number.isSafeInteger(s.facilities[k])&&s.facilities[k]>=0)||!s.inventory.every(i=>validItem(i)&&['storage','display'].includes(i.location)&&integer(i.acquiredPrice))||new Set(s.inventory.map(i=>i.id)).size!==s.inventory.length||!s.ledger.every(l=>l&&['buy','sell','order'].includes(l.type)&&integer(l.price)&&Number.isInteger(l.day)&&typeof l.name==='string'&&Number.isSafeInteger(l.profit))||!s.orders.every(o=>o&&integer(o.total)&&Array.isArray(o.lines)&&o.lines.every(l=>D.catalog.some(c=>c.id===l.id)&&Number.isInteger(l.quantity)&&l.quantity>0))||(s.phase==='CUSTOMER'&&(!s.customer||!['buyer','seller'].includes(s.customer.type)||!validItem(itemOf(s))||!integer(s.customer.quote)||!integer(s.customer.bound)||!Number.isInteger(s.customer.remaining)||s.customer.remaining<1||s.customer.remaining>C.haggleLimit||!Number.isInteger(s.customer.beads)||s.customer.beads<0||s.customer.beads>30))||(s.phase!=='CUSTOMER'&&s.customer)||!validActivity(s))throw Error('저장 데이터를 읽을 수 없습니다.');return s}
+return {fresh,sign,nextIntro,open,tick,arrive,makeItem,itemOf,inspect,beads,weightState,recordDictionary,canTrade,accept,propose,reject,move,label,cap,used,stats,close,order,nextDay,advancePhone,encode,decode,template,qualityFactor,demandFactor,valueWithWeight,buyerChance};
+})();
+if(typeof module!=='undefined')module.exports=PawnEngine;
+
+// Original procedural artwork, drawn to a replaceable canvas rather than external images.
+const PawnArt=(()=>{
+const W=900,H=560;
+function paint(canvas,item){
+ const c=canvas.getContext('2d'),t=PawnData.templates.find(t=>t.id===item.templateId);
+ canvas.width=W;canvas.height=H;
+ const grad=(x,y,x2,y2,colors)=>{const g=c.createLinearGradient(x,y,x2,y2);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g};
+ const rect=(x,y,w,h,r=0,fill,stroke='#473d32',lw=2)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}};
+ const ell=(x,y,rx,ry,fill,stroke='',lw=2)=>{c.beginPath();c.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}};
+ const line=(pts,color='#65523c',w=2)=>{c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.strokeStyle=color;c.lineWidth=w;c.lineJoin='round';c.lineCap='round';c.stroke()};
+ const text=(x,y,str,size,color='#45382c',font='serif')=>{c.font=size+'px '+font;c.textAlign='center';c.fillStyle=color;c.fillText(str,x,y)};
+ const metal=grad(300,120,600,400,['#6b6154','#e1d3a6','#9c8a63','#f1e3b6','#6d5c42']);
+ const silver=grad(300,140,600,390,['#575d5a','#d6d7cd','#8e948e','#e7e6d9','#747971']);
+ const wood=grad(250,130,630,420,['#5d3526','#a16c47','#69412c']);
+ const paper=grad(300,110,615,440,['#e8d7ad','#b8a179','#dfcba1']);
+ const body=grad(340,130,610,410,['#3f453f','#a3a59d','#41483f']);
+ const porcelain=grad(345,110,560,410,['#f1eee0','#c9d4ce','#8b9f9c','#e0e8df']);
+ const shadow=c.createRadialGradient(450,310,20,450,310,340);shadow.addColorStop(0,'#17120f80');shadow.addColorStop(1,'#17120f00');
+ c.fillStyle=grad(0,0,W,H,['#463b30','#342a24','#514235']);c.fillRect(0,0,W,H);
+ // Felt work mat, softly textured.
+ rect(155,54,590,452,22,'#716451','#9f8866',3);rect(173,72,554,416,15,'#605646','#393126',2);
+ c.fillStyle=shadow;c.fillRect(160,60,580,440);
+ let seed=Number(item.id.replace(/\D/g,''))||19;
+ const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ for(let i=0;i<3000;i++){c.fillStyle=random()<.5?'#f0dab90c':'#241b1513';c.fillRect(176+random()*548,75+random()*407,1+random()*2,1)}
+ c.save();c.shadowColor='#100b08aa';c.shadowBlur=22;c.shadowOffsetY=13;
+ const shape=t.shape;
+ if(['ring','pendant','brooch'].includes(shape)){
+  if(shape==='ring'){ell(450,276,137,149,silver,'#55564c',5);ell(450,263,85,96,'#52493d','#e3ded0',6);ell(450,386,86,26,silver,'#6e6c64');ell(450,139,48,32,grad(400,110,500,180,['#b7ded2','#4c8079','#d7eddb']),'#e1d9c3',5);}
+  else if(shape==='pendant'){c.beginPath();c.moveTo(288,131);c.bezierCurveTo(380,35,520,35,610,131);c.bezierCurveTo(575,205,525,230,450,253);c.bezierCurveTo(375,230,320,200,288,131);c.strokeStyle=metal;c.lineWidth=12;c.stroke();ell(450,310,101,115,metal,'#514328',5);ell(450,310,79,93,grad(380,220,512,390,['#e0a6a0','#8e342d','#421a1c','#a85f55']),'#efcc91',5);line([[450,219],[490,278],[450,401],[409,278],[450,219]],'#edb4a87a',3);}
+  else{ell(450,286,145,125,metal,'#66522c',4);for(let j=0;j<6;j++){c.save();c.translate(450,280);c.rotate(j*Math.PI/3);ell(0,-56,27,66,grad(-20,-100,22,14,['#ead9af','#aba47a','#fcf2d0']),'#a88d53',2);c.restore()}ell(450,280,25,25,'#c2ab74','#f2deb0',4);}
+ }else if(['pocket','wrist','compass'].includes(shape)){
+  if(shape==='wrist'){rect(399,62,102,438,25,'#42372d','#a69c87',4);for(let y=80;y<470;y+=18)line([[407,y],[493,y]],'#766452',2)}
+  else {ell(450,101,28,26,null,metal,12);rect(431,118,38,30,5,metal)}
+  ell(450,288,147,149,shape==='wrist'?silver:metal,'#51412e',5);ell(450,288,121,123,'#e4d9b8','#7b6b4e',5);
+  for(let j=0;j<12;j++){let a=j*Math.PI/6;let x=450+91*Math.sin(a),y=294-91*Math.cos(a);text(x,y,shape==='compass'?(j%3===0?['N','E','S','W'][j/3]:'·'):(j||12),19)}
+  line([[450,288],[401,224]],'#37342c',7);line([[450,288],[521,270]],shape==='compass'?'#992d28':'#493d2c',4);ell(450,288,7,7,'#6e5833');ell(450,288,113,115,null,'#fcf5dd',2);
+ }else if(shape==='spoon'){c.save();c.translate(450,280);c.rotate(-.19);ell(0,-101,67,99,silver,'#666b63',4);ell(0,-100,53,83,grad(-40,-190,40,-10,['#888e86','#e3e4db','#858980']),'#e8e3d6',2);rect(-20,-12,40,194,20,silver,'#737a71');ell(0,166,30,20,silver);c.restore();}
+ else if(shape==='camera'){rect(257,172,386,238,20,body,'#262b27',6);rect(272,188,356,178,12,'#3d423a','#70776b',3);rect(279,145,113,42,9,silver);rect(522,150,78,29,5,silver);rect(528,194,84,59,6,'#343c38','#999e92',4);ell(443,290,112,112,silver,'#3a3b36',6);ell(443,290,91,91,'#292d28','#77776c',10);ell(443,290,68,68,grad(390,240,490,345,['#334a48','#0f2224','#526965']),'#111d1d',4);ell(427,270,16,12,'#a7c1bd64');for(let j=0;j<28;j++){let a=j*Math.PI/14;line([[443+99*Math.cos(a),290+99*Math.sin(a)],[443+107*Math.cos(a),290+107*Math.sin(a)]],'#4c4c45',3)}}
+ else if(shape==='radio'){rect(250,155,400,270,24,wood,'#37251e',6);rect(275,181,223,201,12,'#b39b71','#472f24',6);for(let y=194;y<375;y+=13){line([[288,y],[483,y]],'#65503b',6)}rect(515,183,109,74,9,'#c4b48e','#483023',5);for(let j=0;j<9;j++)line([[525+j*11,206],[525+j*11,227]],'#6e5b44',2);ell(569,306,34,34,metal,'#4b392b',4);ell(569,380,23,23,metal,'#483023',3)}
+ else if(shape==='gramophone'){rect(282,327,338,111,14,wood,'#3d2b22',5);ell(450,326,151,37,'#272925','#625e4e',4);ell(450,326,42,11,'#884c37');line([[535,321],[594,283],[584,224],[533,180]],metal,18);c.beginPath();c.moveTo(538,188);c.bezierCurveTo(437,174,428,167,335,113);c.bezierCurveTo(284,114,274,182,329,246);c.bezierCurveTo(423,222,469,209,538,202);c.fillStyle=metal;c.fill();c.strokeStyle='#7e5a32';c.lineWidth=5;c.stroke();ell(332,177,70,80,grad(280,112,377,245,['#edd9a2','#674b2a','#d1a568']),'#b08b48',5);}
+ else if(shape==='book'){rect(306,102,288,354,13,grad(300,90,610,440,['#344a43','#719087','#40584f']),'#293b35',5);rect(316,113,270,332,10,null,'#baad76',3);rect(338,140,224,260,5,null,'#9c956c',2);line([[336,112],[336,442]],'#243c34',9);text(450,207,'詩 集',44,'#d6c990');if(item.authenticity){text(450,243,'第一版',20,'#d6c990');ell(450,310,38,38,null,'#bfb07b',3);}}
+ else if(shape==='paper'||shape==='map'){rect(279,119,342,322,8,paper,'#8d7957',3);for(let j=0;j<10;j++){const y=180+j*19;line([[305,y],[shape==='map'?410:590,y]],'#72614775',2)}if(shape==='map'){line([[315,154],[352,198],[328,245],[411,289],[393,357],[476,401],[557,341],[514,266],[591,190]],'#738b79',9);line([[320,410],[380,355],[445,308],[535,226],[588,154]],'#95714a',3);text(505,185,'東',27)}else{text(450,159,'契 約 書',30);if(item.authenticity){ell(531,382,34,30,null,'#995c43',5);text(531,389,'印',28,'#995c43')}}}
+ else if(shape==='vase'||shape==='cup'){if(shape==='vase'){c.beginPath();c.moveTo(398,125);c.lineTo(502,125);c.bezierCurveTo(499,183,502,191,560,245);c.bezierCurveTo(622,323,566,406,504,424);c.lineTo(396,424);c.bezierCurveTo(334,406,278,323,340,245);c.bezierCurveTo(398,191,401,183,398,125);c.fillStyle=porcelain;c.fill();c.strokeStyle='#748883';c.lineWidth=4;c.stroke();ell(450,124,54,14,'#80968d','#dfddd0',4)}
+ else{ell(450,221,150,58,porcelain,'#79918d',5);c.beginPath();c.moveTo(300,222);c.bezierCurveTo(302,365,329,409,450,424);c.bezierCurveTo(571,409,598,365,600,222);c.fillStyle=porcelain;c.fill();c.strokeStyle='#81928d';c.lineWidth=4;c.stroke();ell(450,224,150,58,'#8eaca3','#e5e7d9',6);ell(450,221,129,42,'#a6bcb3')}
+ for(let j=0;j<5;j++){let x=360+j*44,y=321+Math.sin(j)*32;ell(x,y,11,11,'#557ca0');for(let k=0;k<5;k++){let a=k*2*Math.PI/5;ell(x+16*Math.cos(a),y+16*Math.sin(a),9,9,'#7896a9')}line([[x,y+12],[x+10,y+46]],'#698fa1',3)}}
+ else if(shape==='doll'){ell(450,163,64,70,'#e2c1a9','#8f6c5c',3);ell(450,124,66,40,'#554238');ell(431,159,5,6,'#423331');ell(470,159,5,6,'#423331');line([[443,184],[458,184]],'#a26359',3);c.beginPath();c.moveTo(412,218);c.lineTo(488,218);c.lineTo(577,418);c.quadraticCurveTo(450,467,323,418);c.closePath();c.fillStyle=grad(330,210,560,440,['#85584d','#c8a28d','#8d645b']);c.fill();c.strokeStyle='#6d4f48';c.stroke();line([[410,231],[367,342]],'#e1c3a8',24);line([[490,231],[534,342]],'#e1c3a8',24);for(let y=320;y<424;y+=25)line([[371,y],[530,y]],'#e7c5a365',4)}
+ else if(shape==='painting'){rect(274,120,352,320,7,metal,'#58401e',5);rect(297,143,306,274,3,'#adaf8a','#4b462e',6);c.beginPath();c.moveTo(300,285);c.lineTo(385,177);c.lineTo(455,273);c.lineTo(530,198);c.lineTo(600,280);c.lineTo(600,414);c.lineTo(300,414);c.fillStyle='#627b6b';c.fill();c.beginPath();c.moveTo(300,342);c.quadraticCurveTo(420,287,600,351);c.lineTo(600,414);c.lineTo(300,414);c.fillStyle='#a99966';c.fill();for(let x=330;x<580;x+=45)line([[x,362],[x+18,321],[x+35,362]],'#465a4b',7);}
+ else{rect(359,147,182,238,17,grad(340,120,558,430,['#b6ceaf','#789a85','#477265','#a8c3a0']),'#3d6658',5);ell(450,158,65,35,'#88ab94','#d4dbc0',4);rect(348,343,204,58,9,grad(300,330,580,400,['#759c86','#aec6a8','#477265']),'#567d6d',4)}
+ c.restore();
+ // Surface micro-details painted into the artwork. The lens enlarges these exact pixels.
+ for(const h of item.hotspots){const x=h.x*W,y=h.y*H;const dark='#251e1b9c';if(h.id==='mark'){if(!item.authenticity)continue;c.save();c.translate(x,y);c.rotate(-.07);text(0,3,h.glyph,10,dark,'serif');c.restore();}
+ else if(h.glyph==='crack'){line([[x-11,y-7],[x-3,y],[x+1,y-3],[x+4,y+7],[x+15,y+10]],'#3c2825d9',1.8);line([[x+1,y-3],[x+7,y-12]],'#352622aa',1.2)}
+ else if(h.glyph==='scratch'){for(let j=0;j<4;j++)line([[x-8+j*3,y-8],[x-2+j*3,y+6]],'#e2d3bf96',1)}
+ else if(h.glyph==='seam'){line([[x-12,y-7],[x-4,y-2],[x+4,y-4],[x+13,y+6]],'#7e3834de',3);line([[x-12,y-9],[x-4,y-4],[x+4,y-6],[x+13,y+4]],'#e7cf9ac0',1)}
+ else for(let j=0;j<5;j++){line([[x-8,y-6+j*3],[x+8,y-4+j*3]],'#b3ab9070',.8)}
+ }
+}
+function display(target,source,lens){const c=target.getContext('2d');target.width=W;target.height=H;c.drawImage(source,0,0);
+ if(lens){const x=lens.x*W,y=lens.y*H,r=89;c.save();c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.clip();c.fillStyle='#514535';c.fillRect(x-r,y-r,r*2,r*2);c.translate(x,y);c.scale(3.8,3.8);c.drawImage(source,-x,-y);c.restore();c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.lineWidth=9;c.strokeStyle='#2d2924';c.stroke();c.lineWidth=4;c.strokeStyle='#c5ac75';c.stroke();c.beginPath();c.moveTo(x+63,y+63);c.lineTo(x+124,y+124);c.lineWidth=19;c.strokeStyle='#35291d';c.lineCap='round';c.stroke();c.lineWidth=10;c.strokeStyle='#9c805a';c.stroke();}
+}
+return {paint,display,W,H};
+})();
+
+(()=>{
+const D=PawnData,E=PawnEngine,C=D.CONFIG,KEY='justanotherpawn.v1';
+const app=document.getElementById('app'), file=document.getElementById('file');
+const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const won=v=>Number(v).toLocaleString('ko-KR')+'원', signed=v=>(v>0?'+':'')+won(v),time=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
+const btn=(action,label,attrs='',cls='')=>'<button class="'+cls+'" data-action="'+action+'" '+attrs+'>'+label+'</button>';
+let state=null, view='work', tool='look', dictionary='ring', notice='', error=false, clock=performance.now(), orderDraft={}, lens=null, original=null, activePointer=null, saved=null, dictFilter='';
+try{const raw=localStorage.getItem(KEY);if(raw)saved=E.decode(raw)}catch{}
+function save(silent=true){if(!state)return;try{localStorage.setItem(KEY,E.encode(state));saved=state;if(!silent)message('저장했습니다.')}catch{message('브라우저 저장에 실패했습니다. JSON 내보내기를 이용하세요.',true)}}
+function message(s,bad=false){notice=s;error=bad;const n=document.getElementById('notice');if(n){n.className='notification'+(error?' error':'');n.textContent=notice;n.hidden=!notice}}
+function header(){return '<header class="head"><div class="brand"><h1>감정 대상: Just Another Pawn</h1></div><div class="head-actions">'+(state?btn('save','저장','','small')+btn('export','내보내기','','small')+btn('menu','시작 화면','','small'):'')+btn('import','불러오기','','small')+'</div></header>'}
+function manual(){return '<div class="paper handwritten manual"><h2>운영지침</h2>'+D.manual.map((p,i)=>'<p><b>'+['하나.','둘.','셋.','넷.','다섯.','여섯.','일곱.'][i]+'</b> '+esc(p)+'</p>').join('')+'<p>뭐, 이 정도면 충분하겠네. 어려운 일도 아니잖아.<br>그럼 잘 부탁해, 신입.<br>— 사장</p></div>'}
+function titleScreen(){return '<main class="intro"><div class="scene"><div class="sign">전당포</div><h2 style="text-align:center">감정 대상: Just Another Pawn</h2><div class="intro-buttons" style="justify-content:center">'+btn('new','새 게임','','primary')+(saved?btn('continue','이어하기 · '+esc(saved.name||'첫 출근')+' / '+saved.day+'일차'):'')+'</div></div></main>'}
+function intro(){
+ const n=state.intro;
+ if(n===0)return '<main class="intro"><div class="paper"><div class="eyebrow" style="color:#846139">구인 공고</div><h2>전당포 아르바이트 모집</h2><dl class="contract"><dt>근무시간</dt><dd>10:00–18:00</dd><dt>시급</dt><dd>50,000원</dd><dt>업무</dt><dd>물품 감정 및 매입·판매</dd><dt>계약</dt><dd>30일</dd></dl><p>기재된 주소로 면접을 보러 가기로 했다.</p></div><div class="intro-buttons">'+btn('intro-next','면접 장소로 간다','','primary')+'</div></main>';
+ if(n===1)return '<main class="intro"><div class="scene"><div class="sign">전당포</div><p class="muted">문은 열려 있다. 안으로 들어서자 카운터 위에 쪽지와 계약서가 놓여 있다.</p></div><div class="paper handwritten" style="margin-top:14px"><p>'+esc(D.note)+'</p></div><div class="intro-buttons">'+btn('intro-next','계약서를 확인한다','','primary')+'</div></main>';
+ if(n===2)return '<main class="intro"><div class="paper"><h2>근로계약서</h2><dl class="contract"><dt>근무지</dt><dd>전당포</dd><dt>계약 기간</dt><dd>30일</dd><dt>근무시간</dt><dd>10:00~18:00</dd><dt>시급</dt><dd>50,000원</dd><dt>업무</dt><dd>물품 감정, 매입 및 판매, 재고 관리, 영업 마감</dd></dl><p style="margin:18px 0">위 사항을 확인합니다.</p><div id="sign-panel"><label class="formlabel" style="color:#745d37">근로자 성명 / 서명<input id="name" type="text" maxlength="24" aria-required="true" aria-describedby="sign-error" placeholder="이름을 입력하세요" autocomplete="off"></label><p id="sign-error" role="alert" style="color:#8c2e25;font-size:13px" hidden></p><div class="intro-buttons"><button class="primary" type="button" data-action="sign">서명한다</button></div></div><p style="text-align:right;margin-top:12px">고용주: 사장</p></div></main>';
+ if(n===3)return '<main class="intro"><div class="scene" style="min-height:0;margin-bottom:14px"><p>책상 첫 번째 서랍을 열자 노란 선지가 몇 장 들어 있다.</p></div>'+manual()+'<div class="intro-buttons">'+btn('intro-next','금고와 도구를 확인한다','','primary')+'</div></main>';
+ if(n===4)return '<main class="intro"><div class="paper"><h2>금고 및 비품 확인</h2><p style="font-size:26px;font-weight:bold;margin-bottom:12px">사업 자금 '+won(state.cash)+'</p><div class="checks"><div>확대경 1개</div><div>양팔저울 및 옥구슬</div><div>감정 사전 · 라벨기</div><div>수납장 '+state.facilities.storage+'칸 · 진열장 '+state.facilities.display+'칸</div></div></div><div class="intro-buttons">'+btn('intro-next','영업 준비를 마친다','','primary')+'</div></main>';
+ return '<main class="intro"><div class="scene wait-card"><div class="sign">전당포</div><h2>첫 출근</h2><p>'+esc(state.name)+' 님, 개점 준비가 끝났습니다.</p>'+btn('open','1일차 영업 시작 · 10:00','','primary')+'</div></main>';
+}
+function status(){return {IDLE:state.paused?'일시정지':view==='work'?'영업 중':'업무 열람 · 시간 정지',CUSTOMER:'손님 응대 · 시간 정지',OPENING:'개점 준비',CLOSING:'마감',ENDED:'근무 종료',CHAPTER1_PHONE:'마감 · 전화',CHAPTER1_COMPLETE:'제1챕터 완료',LEGACY_ARCHIVE:'이전 개발판 기록'}[state.phase]||''}
+function top(){return '<div class="stats"><div class="stat"><label>계약 일차</label><strong>'+state.day+'일차</strong> <span class="muted">/ 30일</span></div><div class="stat"><label>영업 시각</label><strong id="clock">'+time(state.minute)+'</strong><div class="meter"><i id="clock-meter" style="width:'+100*(state.minute-C.opening)/(C.closing-C.opening)+'%"></i></div></div><div class="stat"><label>사업 자금</label><strong class="money">'+won(state.cash)+'</strong></div><div class="stat"><label>상태</label><strong class="status">'+status()+'</strong></div></div>'}
+function nav(){return '<nav class="nav">'+[['work','카운터'],['stock','수납장 · 진열장'],['dictionary','감정 사전'],['desk','책상 · 서랍'],['ledger','거래 장부'],['activity','영업 로그']].map(([v,n])=>btn('view',n,'data-view="'+v+'"',view===v?'selected':'')).join('')+'</nav>'}
+function ledgerMini(){const l=state.ledger.filter(l=>l.day===state.day).slice(-4).reverse();return '<div class="ledger-mini">'+(l.length?l.map(r=>'<div><span>'+esc(r.name)+'</span><span class="'+(r.type==='sell'?'positive':'negative')+'">'+(r.type==='sell'?'+':'−')+won(r.price)+'</span></div>').join(''):'<span class="muted">아직 거래 내역 없음</span>')+'</div>'}
+const activityNames={idle:'일상',buy:'매입',sell:'판매','player-declined':'거래 거절','customer-declined':'거래 무산'};
+function activityRows(rows){return rows.length?rows.map(r=>'<div class="activity-row '+esc(r.type)+'"><time>'+r.day+'일차 · '+time(r.minute)+'</time><span class="activity-kind">'+esc(activityNames[r.type])+'</span><span>'+esc(r.text)+'</span></div>').join(''):'<p class="hint">아직 기록된 영업 로그가 없습니다.</p>'}
+function recentActivity(){return activityRows(state.activityLog.filter(r=>r.day===state.day).slice(-5).reverse())}
+function activityView(){return '<section class="card activity-page"><div class="heading"><h2>영업 로그</h2><span class="muted">일상 및 거래 결과</span></div>'+(state.legacyLogIncomplete?'<p class="hint">이전 개발판에서 가져온 기록은 당시 시각별 영업 로그가 저장되지 않아 이곳에 나타나지 않습니다. 성공한 거래는 거래 장부에서 확인할 수 있습니다.</p>':'')+'<div class="activity-list">'+activityRows(state.activityLog)+'</div></section>'}
+function findings(){const i=E.itemOf(state),t=E.template(i.templateId),cond=D.condition.find(c=>c.id===i.condition);return '<p class="muted" style="margin-bottom:10px">'+esc(cond.visible)+'</p><ul class="findings">'+i.hotspots.filter(h=>i.findings.includes(h.id)).map(h=>'<li>'+esc(h.text)+'</li>').join('')+(i.weighed!==null?'<li>무게: 옥구슬 '+i.weighed+'개와 균형</li>':'')+'</ul>'+(!i.findings.length&&i.weighed===null?'<p class="hint">아직 기록된 정밀 감정 단서가 없습니다.</p>':'')+'<p class="hint" style="margin-top:12px">사전의 표준 무게와 표식을 비교하세요. 개별 물품의 실제 가치는 표시되지 않습니다.</p>'}
+function scale(){const i=E.itemOf(state),n=state.customer.beads,w=E.weightState(state);return '<div class="scale-visual" aria-label="양팔저울"><div class="scale-post"></div><div class="scale-base"></div><div class="scale-beam" id="beam" style="transform:rotate('+(w*12)+'deg)"><div class="pan left"><div class="pan-name"><canvas id="scale-object" class="scale-object" width="160" height="100"></canvas></div><div class="plate"></div></div><div class="pan right"><div class="pan-name beads" id="bead-icons">'+('● '.repeat(n))+'</div><div class="plate"></div></div></div></div><div class="row between" style="margin:13px 0">'+btn('beads','− 1개','data-delta="-1" '+(!n?'disabled':''))+'<strong id="bead-count">옥구슬 '+n+'개</strong>'+btn('beads','+ 1개','data-delta="1" '+(n>=30?'disabled':''))+'</div><p class="hint" id="balance-text">'+(w===0?'수평입니다. 무게를 기록했습니다.':w<0?'물품 쪽이 무겁습니다.':'옥구슬 쪽이 무겁습니다.')+'</p>'}
+function work(){
+ if(state.phase==='IDLE')return '<div class="workspace"><section class="card customer-info"><div><span class="eyebrow">카운터</span><h2>손님 대기 중</h2><p class="muted">진열과 감정 자료를 확인할 수 있습니다.</p></div>'+ledgerMini()+'</section><section class="card wait-card"><div class="wait-icon">門</div><h2>전당포</h2><p class="muted">거래가 없을 때는 시간이 자동으로 흐릅니다.</p><div class="row">'+btn('pause',state.paused?'시간 재개':'일시정지')+btn('skip','다음 손님까지 기다리기','','primary')+'</div></section><section class="card"><h3>오늘의 거래</h3><p style="margin:10px 0">실현 손익 <b class="'+(E.stats(state).profit<0?'negative':'positive')+'">'+signed(E.stats(state).profit)+'</b></p>'+ledgerMini()+btn('view','재고와 진열 확인','data-view="stock"','small')+'</section><section class="card activity-card"><div class="heading"><h3>영업 로그</h3>'+btn('view','전체 기록','data-view="activity"','small')+'</div><div id="recent-activity" class="activity-list">'+recentActivity()+'</div></section></div>';
+ const c=state.customer,i=E.itemOf(state),t=E.template(i.templateId),seller=c.type==='seller',tradeError=E.canTrade(state,c.quote);
+ return '<div class="workspace"><section class="card customer-info"><div><span class="pill">'+(seller?'물품 판매 손님':'물품 구매 손님')+'</span><div class="persona" style="margin-top:10px">'+esc(c.name)+'</div><p class="muted">'+esc(c.personality)+(c.returning?' · 재방문':'')+'</p></div><div class="speech">“'+esc(c.response)+'”</div><div><h3>오늘의 거래</h3>'+ledgerMini()+'</div></section><section class="card"><div class="heading"><h2>'+esc(t.name)+'</h2><span class="pill">'+esc(t.category)+' · '+t.size+'칸</span></div><div class="tools">'+[['look','육안'],['lens','확대경'],['scale','양팔저울']].map(([k,n])=>btn('tool',n,'data-tool="'+k+'"',tool===k?'selected':'')).join('')+'</div>'+(tool==='scale'?scale():'<div class="artifact-wrap"><canvas id="object" class="artifact" width="900" height="560" tabindex="0" aria-label="물품 감정 이미지; 확대경은 드래그 또는 방향키로 이동"></canvas></div><p class="caption">'+(tool==='lens'?'물품 위를 드래그해 미세한 단서를 확인하세요.':'물품의 전체적인 외관입니다. 확대경을 선택하면 작은 흔적을 확인할 수 있습니다.')+'</p>')+'<div class="row between"><h3>감정 기록</h3>'+btn('open-dict','사전에서 찾기','','small')+'</div><div id="findings">'+findings()+'</div></section><section class="card"><div class="heading"><h2>흥정</h2><span class="pill">남은 '+c.remaining+'회</span></div><div class="quote"><span class="muted">'+(seller?'손님 제시가':'손님 지불 제안')+'</span><div class="price">'+won(c.quote)+'</div>'+(seller?'':('<div class="hint">라벨 가격 '+won(i.salePrice)+' · 매입가 '+won(i.acquiredPrice)+'</div>'))+'</div><label class="formlabel">제안할 '+(seller?'매입가':'판매가')+'<input type="number" id="offer" min="1" max="100000000" step="1" value="'+c.quote+'" inputmode="numeric"></label><div class="actions">'+btn('propose','가격 제안')+btn('accept',(seller?'매입':'판매')+' 확정 · '+won(c.quote),tradeError?'disabled':'','primary')+btn('reject','거래 거절','','danger')+'</div>'+(tradeError?'<p class="negative" style="margin-top:12px">'+esc(tradeError)+'</p>':'')+'<p class="hint" style="margin-top:10px">흥정에 세 번 실패하면 거래가 무산됩니다.</p></section></div>';
+}
+function slots(loc){const u=E.used(state,loc),n=E.cap(state,loc);return '<div class="slots" aria-label="'+u+'/'+n+'칸">'+Array.from({length:Math.min(n,72)},(_,i)=>'<i class="slot '+(i<u?'filled':'')+'"></i>').join('')+(n>72?'<span>…</span>':'')+'</div>'}
+function archiveDetails(i){return '<details class="archive"><summary>감정 기록 보기</summary><p class="hint">'+esc(D.condition.find(c=>c.id===i.condition)?.visible||'')+'</p><ul>'+i.hotspots.filter(h=>i.findings.includes(h.id)).map(h=>'<li>'+esc(h.text)+'</li>').join('')+(i.weighed!==null?'<li>옥구슬 '+i.weighed+'개</li>':'')+'</ul></details>'}
+function stock(){return '<div class="shelf-grid">'+['storage','display'].map(loc=>'<div class="card"><div class="heading"><h2>'+(loc==='storage'?'수납장':'진열장')+'</h2><span class="pill">'+E.used(state,loc)+' / '+E.cap(state,loc)+'칸</span></div>'+slots(loc)+'<div class="inventory-list">'+(state.inventory.filter(i=>i.location===loc).map(i=>{const t=E.template(i.templateId),locked=state.customer?.itemId===i.id;return '<article class="stock"><div><h3>'+esc(t.name)+'</h3><span class="muted">'+t.size+'칸 · 매입가 '+won(i.acquiredPrice)+' · '+i.acquiredDay+'일차</span><p class="money">'+(i.salePrice?won(i.salePrice):'가격표 없음')+'</p></div>'+btn('move',loc==='storage'?'진열로 이동':'보관하기','data-id="'+i.id+'" data-loc="'+(loc==='storage'?'display':'storage')+'" '+(locked?'disabled':''),'small')+'<div class="price-form"><input type="number" min="1" max="100000000" step="1" id="price-'+i.id+'" placeholder="판매가 입력" value="'+(i.salePrice??'')+'" '+(locked?'disabled':'')+'>'+btn('label','라벨 붙이기','data-id="'+i.id+'" '+(locked?'disabled':''),'small')+'</div><div class="hint" style="grid-column:1/-1"> '+(locked?'현재 흥정 중인 물품':i.findings.length+'개 단서 확인 · '+(i.weighed!==null?'무게 '+i.weighed+'개':'무게 미측정'))+archiveDetails(i)+'</div></article>'}).join('')||'<p class="empty">비어 있습니다.</p>')+'</div></div>').join('')+'<p class="muted" style="grid-column:1/-1">가격표가 붙은 진열장 물품만 손님이 사갈 수 있습니다. 수납장에 보관한 물품은 판매되지 않습니다.</p></div>'}
+function dictionaryView(){const t=E.template(dictionary)||D.templates[0],idx=D.templates.indexOf(t);return '<div class="dictionary"><div class="card book-index"><h3>감정 사전 · 목차</h3><input id="dict-search" type="search" placeholder="물품 이름 또는 범주" value="'+esc(dictFilter)+'"><div id="dict-index">'+dictIndex()+'</div></div><section class="paper dict-page '+(t.torn?'torn':'')+'"><div class="row between"><span style="font-size:12px;color:#80673f">제 '+(idx+1)+'쪽 / '+D.templates.length+'</span><span style="font-size:12px;color:#80673f">'+esc(t.category)+'</span></div><h2>'+esc(t.name)+'</h2><dl><dt>기준 무게</dt><dd>옥구슬 '+t.weight+'개</dd><dt>통상 시세</dt><dd>'+won(t.low)+' ~ '+won(t.high)+'</dd><dt>진품 특징</dt><dd>'+esc(t.torn?t.feature.slice(0,Math.max(5,t.feature.length/2))+' … (나머지 부분 찢어짐)':t.feature)+'</dd><dt>크기</dt><dd>'+t.size+'칸</dd></dl><p>정품에는 고유 표식이 있다. 기준 무게와 차이가 클수록 품질이 낮다. 시세는 보존 상태와 희소성에 따라서도 달라진다.</p>'+(t.note?'<p class="scribble">'+esc(t.note)+'</p>':'')+'<div class="row between" style="margin-top:25px">'+btn('dict-page','← 이전 쪽','data-step="-1" '+(idx===0?'disabled':''),'small')+btn('dict-page','다음 쪽 →','data-step="1" '+(idx===D.templates.length-1?'disabled':''),'small')+'</div></section></div>'}
+function dictIndex(){return D.templates.filter(t=>(t.name+' '+t.category).includes(dictFilter.trim())).map(t=>btn('dict-select',esc(t.name),'data-id="'+t.id+'"',t.id===dictionary?'selected':'')).join('')||'<p class="hint">검색 결과 없음</p>'}
+function warning(){const count=state.warnings-(state.phase==='CLOSING'&&state.warningNote?1:0);return '<div class="paper warning-paper handwritten"><div class="warning-char">'+[1,2,3].map(n=>'<span class="'+(n<=count?'crossed':'')+'">忍</span>').join('')+'</div></div><div class="warning-explain"><p>사장님의 인내심이 한 번 줄어들었다.</p><p>남은 기회: '+Math.max(0,C.warningLimit-count)+'회</p></div>'}
+function desk(){return '<div class="desk-grid"><div>'+manual()+'</div><div class="noticeboard"><div class="paper handwritten"><h2>채용 쪽지</h2><p>'+esc(D.note)+'</p></div><div class="card"><h2>비품 및 금고</h2><p class="money">'+won(state.cash)+'</p><p class="muted">수납 '+state.facilities.storage+'칸 · 진열 '+state.facilities.display+'칸</p><p>확대경, 양팔저울, 옥구슬, 감정 사전, 라벨기</p></div>'+(state.warnings-(state.phase==='CLOSING'&&state.warningNote?1:0)>0?warning():'')+'</div></div>'}
+function ledger(){const rows=state.ledger.slice().reverse();return '<section class="card"><h2>거래 장부</h2><div style="overflow:auto"><table class="money-table"><thead><tr><th>일차</th><th>구분</th><th>내역</th><th>금액</th><th>실현 손익</th></tr></thead><tbody>'+rows.map(l=>'<tr><td>'+l.day+'일</td><td>'+({buy:'매입',sell:'판매',order:'설비'})[l.type]+'</td><td>'+esc(l.name)+(state.history.find(h=>h.day===l.day&&h.type===l.type&&h.item?.id===l.item)?archiveDetails(state.history.find(h=>h.day===l.day&&h.type===l.type&&h.item?.id===l.item).item):'')+'</td><td class="'+(l.type==='sell'?'positive':'negative')+'">'+(l.type==='sell'?'+':'−')+won(l.price)+'</td><td class="'+(l.profit<0?'negative':'positive')+'">'+(l.type==='sell'?signed(l.profit):'—')+'</td></tr>').join('')+'</tbody></table></div>'+(rows.length?'':'<p class="empty">기록된 거래가 없습니다.</p>')+'</section>'}
+function opening(){return '<main class="intro"><div class="scene"><h2>'+state.day+'일차 출근</h2><p class="muted">금고를 확인하고 오늘 영업을 준비한다.</p><p class="money" style="font-size:24px;margin-top:12px">'+won(state.cash)+'</p>'+(state.delivery.length?'<div class="card" style="margin-top:16px"><h3>배송 · 설치 완료</h3>'+state.delivery.map(v=>'<p>'+esc(v)+'</p>').join('')+'</div>':'')+'</div>'+(state.warningNote?'<div style="margin-top:14px">'+warning()+'</div>':'')+'<div class="intro-buttons">'+btn('open','영업 시작 · 10:00','','primary')+'</div></main>'}
+function closing(){const q=E.stats(state),tot=D.catalog.reduce((v,c)=>v+c.price*(orderDraft[c.id]||0),0);return '<div class="shelf-grid"><section class="card"><div class="heading"><h2>'+state.day+'일차 정산</h2><span class="pill">18:00 · 영업 종료</span></div><table class="money-table">'+[['개점 사업 자금',won(state.openingCash)],['매입 지출','−'+won(q.buy)],['판매 수입','+'+won(q.sell)],['설비 주문 비용','−'+won(q.orders)],['사업 자금 변화',signed(q.flow)],['현재 사업 자금',won(state.cash)],['일일 실현 거래 손익',signed(q.profit)]].map(([n,v],i)=>'<tr><td>'+n+'</td><td class="'+(i===6?(q.profit<0?'negative':'positive'):i===5?'money':'')+'">'+v+'</td></tr>').join('')+'</table><p class="hint" style="margin:12px 0">실현 거래 손익은 오늘 판매한 물품의 판매가 − 기존 매입가. 미판매 재고 및 설비 비용은 제외됩니다.</p>'+(q.profit<0?'<p class="negative">오늘의 실현손익이 적자입니다. 다음 출근 시 확인할 쪽지가 있습니다.</p>':'')+'<div class="intro-buttons">'+btn('next-day',state.day===C.lastDay&&state.warnings<C.warningLimit?'마감 업무 완료':'퇴근하고 다음 날 출근','','primary')+'</div></section><section class="card"><h2>사업용 구매 카탈로그</h2>'+(state.warnings>=3?'<p class="muted">이번 마감에는 새 요청서를 제출할 수 없습니다.</p>':D.catalog.map(c=>'<div class="order-row"><div><h3>'+esc(c.name)+'</h3><p class="muted">'+esc(c.desc)+'</p><b class="money">'+won(c.price)+'</b></div><label class="formlabel">수량<input type="number" class="order-qty" min="0" max="9" step="1" data-id="'+c.id+'" value="'+(orderDraft[c.id]||0)+'"></label></div>').join('')+'<div class="row between" style="margin:15px 0"><span>요청 합계</span><strong id="order-total" class="money">'+won(tot)+'</strong></div>'+btn('order','구매 요청서 제출','','primary')+'<p class="hint" style="margin-top:10px">제출 시 결제, 다음 날 개점 전 설치 완료.'+(state.day===C.lastDay?' 5일차 배송은 제2챕터에서 적용됩니다.':'')+'</p>')+(state.orders.filter(o=>o.day===state.day).length?'<hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><h3>제출된 요청서</h3>'+state.orders.filter(o=>o.day===state.day).map(o=>'<p>'+won(o.total)+' · '+o.due+'일차 설치 예정</p>').join(''):'')+'</section></div>'}
+function phone(){return '<main class="intro"><div class="card phone-scene"><div class="eyebrow">4일차 · 18:00</div><div class="phone-script">'+D.phoneLines.slice(0,state.phoneEventProgress).map(l=>l.kind==='narration'?'<p class="phone-narration">'+esc(l.text)+'</p>':'<div class="phone-line"><span>사장</span><p>'+esc(l.text)+'</p></div>').join('')+'</div><div class="intro-buttons">'+btn('phone-next',state.phoneEventProgress<D.phoneLines.length?'계속 읽기':'제1챕터 마치기','','primary')+'</div></div></main>'}
+function ending(){
+ const dismissed=state.phase==='ENDED',archived=state.phase==='LEGACY_ARCHIVE';
+ if(view==='activity'||view==='ledger')return '<div class="row" style="margin-bottom:14px">'+btn('view','완료 화면으로','data-view="work"')+'</div>'+(view==='activity'?activityView():ledger());
+ const pending=state.orders.filter(o=>!o.delivered);
+ const result=dismissed?warning()+'<div style="height:18px"></div><div class="paper handwritten"><p>음, 아무래도 장사에는 소질이 없는 모양이네. 뭐, 그럴 수도 있지.<br><br>— 사장</p></div><div class="eyebrow" style="margin-top:25px">엔딩</div><h2>수습 기간</h2><p>근무 계약이 종료되었습니다.</p>':archived?'<h2>이전 개발판 기록</h2><p>이 저장은 제1챕터의 범위를 넘어선 이전 개발판의 기록입니다. 기록은 보존되며 내보낼 수 있습니다. 새 게임에서 수정된 제1챕터를 플레이해 주세요.</p>':'<div class="eyebrow">감정 대상: Just Another Pawn</div><h2>제1챕터 완료</h2><p>4일차 영업을 마쳤습니다.</p><p class="muted">5일차 출근부터는 제2챕터에서 이어집니다.</p>'+(pending.length?'<div class="pending-orders"><h3>5일차 설치 예정</h3>'+pending.map(o=>o.lines.map(l=>'<p>'+esc(D.catalog.find(c=>c.id===l.id).name)+' × '+l.quantity+'</p>').join('')).join('')+'</div>':'');
+ return '<section class="card finish">'+result+'<p class="money" style="margin:18px 0">사업 자금 '+won(state.cash)+'</p><div class="row finish-actions">'+btn('view','영업 로그','data-view="activity"')+btn('view','거래 장부','data-view="ledger"')+btn('menu','시작 화면','','primary')+'</div></section>';
+}
+function render(){
+ let content;if(!state)content=titleScreen();else if(state.phase==='INTRO')content=intro();else if(['ENDED','CHAPTER1_COMPLETE','LEGACY_ARCHIVE'].includes(state.phase))content=top()+ending();else if(state.phase==='CHAPTER1_PHONE')content=top()+phone();else if(state.phase==='OPENING')content=top()+opening();else{const body=view==='stock'?stock():view==='dictionary'?dictionaryView():view==='desk'?desk():view==='ledger'?ledger():view==='activity'?activityView():state.phase==='CLOSING'?closing():work();content=top()+nav()+body}
+ app.innerHTML='<div class="frame">'+header()+'<div id="notice" class="notification'+(error?' error':'')+'" '+(!notice?'hidden':'')+'>'+esc(notice)+'</div>'+content+'<div class="footer">감정 대상: Just Another Pawn · 개발판 v0.3.0</div></div>';
+ const canvas=document.getElementById('object');if(canvas){original=document.createElement('canvas');PawnArt.paint(original,E.itemOf(state));PawnArt.display(canvas,original,tool==='lens'?lens:null);if(tool==='lens'){canvas.addEventListener('pointerdown',pointerStart);canvas.addEventListener('pointermove',pointerMove);canvas.addEventListener('pointerup',pointerEnd);canvas.addEventListener('pointercancel',pointerEnd);canvas.addEventListener('keydown',keyLens)}}
+ const scaleCanvas=document.getElementById('scale-object');if(scaleCanvas){const tmp=document.createElement('canvas');PawnArt.paint(tmp,E.itemOf(state));scaleCanvas.getContext('2d').drawImage(tmp,235,105,430,330,0,0,160,100)}
+ const nameInput=document.getElementById('name');if(nameInput){
+  nameInput.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.isComposing&&ev.keyCode!==229){ev.preventDefault();confirmSignature()}});
+  nameInput.addEventListener('input',()=>{const field=document.getElementById('sign-error');if(field){field.hidden=true;field.textContent=''}nameInput.setAttribute?.('aria-invalid','false')});
+ }
+ const search=document.getElementById('dict-search');if(search)search.addEventListener('input',()=>{dictFilter=search.value;document.getElementById('dict-index').innerHTML=dictIndex()});
+ clock=performance.now();
+}
+function moveLens(x,y){if(state?.phase!=='CUSTOMER'||tool!=='lens')return;lens={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};const canvas=document.getElementById('object');if(!canvas)return;PawnArt.display(canvas,original,lens);const clues=E.inspect(state,lens.x,lens.y);if(clues.length){document.getElementById('findings').innerHTML=findings();save()}}
+function confirmSignature(){
+ if(!state||state.phase!=='INTRO'||state.intro!==2)return false;
+ const input=document.getElementById('name'),err=document.getElementById('sign-error');
+ if(!input||!E.sign(state,input.value)){
+  const msg='이름을 입력해 주세요. (공백 제외, 24자 이하)';
+  if(err){err.textContent=msg;err.hidden=false}else message(msg,true);
+  input?.setAttribute?.('aria-invalid','true');input?.focus?.();return false;
+ }
+ notice='';error=false;save();render();return true;
+}
+function pointerMove(ev){if(ev.pointerId!==activePointer)return;ev.preventDefault();const b=ev.currentTarget.getBoundingClientRect();moveLens((ev.clientX-b.left)/b.width,(ev.clientY-b.top)/b.height)}
+function pointerStart(ev){activePointer=ev.pointerId;ev.currentTarget.setPointerCapture(ev.pointerId);pointerMove(ev)}
+function pointerEnd(ev){if(ev.pointerId===activePointer)activePointer=null}
+function keyLens(ev){const dir={ArrowUp:[0,-.025],ArrowDown:[0,.025],ArrowLeft:[-.025,0],ArrowRight:[.025,0]}[ev.key];if(!dir)return;ev.preventDefault();moveLens((lens?.x??.5)+dir[0],(lens?.y??.5)+dir[1])}
+function tradeResult(r){if(r.error){message(r.error,true);return}if(r.ok){message(time(r.activity.minute)+' · '+r.activity.text);tool='look';lens=null}else if(r.declined){message(time(r.activity.minute)+' · '+r.message,true);tool='look';lens=null}else if(r.counter)message(r.message);save();render()}
+function setPage(id){dictionary=id;if(state?.phase==='CUSTOMER')E.recordDictionary(state,id);save();render()}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button[data-action]');if(!b||b.disabled)return;const {action,id,loc}=b.dataset;
+ if(action==='new'){if(saved&&!confirm('새 게임을 시작하면 기존 자동 저장을 덮어씁니다. 계속할까요?'))return;state=E.fresh();view='work';notice='';error=false;orderDraft={};tool='look';lens=null;save();render();return}
+ if(action==='continue'){state=E.decode(E.encode(saved));view='work';tool=state.customer?.tool||'look';lens=null;notice='';error=false;orderDraft={};save();render();return}
+ if(action==='import'){file.click();return}
+ if(!state)return;
+ if(action==='save'){save(false);return}
+ if(action==='export'){const url=URL.createObjectURL(new Blob([E.encode(state)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='감정대상_저장.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return}
+ if(action==='menu'){save();state=null;view='work';notice='';render();return}
+ if(action==='sign'){ev.preventDefault?.();confirmSignature();return}
+ if(action==='intro-next'){E.nextIntro(state)}
+ else if(action==='open'){if(!E.open(state))return;view='work';notice='';}
+ else if(action==='view'){view=b.dataset.view;if(view==='dictionary'&&state.phase==='CUSTOMER')E.recordDictionary(state,dictionary)}
+ else if(action==='pause'){state.paused=!state.paused}
+ else if(action==='skip'){if(state.phase==='IDLE'){state.paused=false;E.tick(state,(Math.min(state.nextAt??C.closing,C.closing)-state.minute)/C.rate+.0001);tool='look';lens=null;if(state.phase==='CUSTOMER'){notice='';error=false}}}
+ else if(action==='tool'){tool=b.dataset.tool;state.customer.tool=tool;if(tool==='lens'&&!lens)lens={x:.5,y:.5};if(tool==='scale')E.beads(state,state.customer.beads)}
+ else if(action==='beads'){E.beads(state,Math.max(0,Math.min(30,state.customer.beads+Number(b.dataset.delta))))}
+ else if(action==='open-dict'){view='dictionary';setPage(E.itemOf(state).templateId);return}
+ else if(action==='dict-select'){setPage(id);return}
+ else if(action==='dict-page'){const idx=D.templates.findIndex(t=>t.id===dictionary);setPage(D.templates[Math.max(0,Math.min(D.templates.length-1,idx+Number(b.dataset.step)))].id);return}
+ else if(action==='propose'){tradeResult(E.propose(state,Number(document.getElementById('offer').value)));return}
+ else if(action==='accept'){tradeResult(E.accept(state));return}
+ else if(action==='reject'){if(!E.reject(state))return;const result=state.activityLog.at(-1);message(time(result.minute)+' · '+result.text);tool='look';lens=null}
+ else if(action==='move'){if(!E.move(state,id,loc)){message('공간이 부족하거나 거래 중인 물품입니다.',true);return}}
+ else if(action==='label'){if(!E.label(state,id,Number(document.getElementById('price-'+id).value))){message('판매가는 1~100,000,000원 사이의 정수로 입력하세요.',true);return}message('가격표를 붙였습니다.')}
+ else if(action==='order'){const q=Object.fromEntries([...document.querySelectorAll('.order-qty')].map(e=>[e.dataset.id,Number(e.value)]));const result=E.order(state,q);if(result.error){message(result.error,true);return}orderDraft={};message(state.day===C.lastDay?'요청서 제출 완료. 5일차 배송은 제2챕터에서 적용됩니다.':'요청서 제출 완료. 다음 날 설치됩니다.')}
+ else if(action==='next-day'){if(!E.nextDay(state))return;view='work';orderDraft={};notice='';error=false;}
+ else if(action==='phone-next'){if(!E.advancePhone(state))return;view='work';notice='';}
+ else return;
+ save();render();
+});
+document.addEventListener('input',ev=>{if(ev.target.classList.contains('order-qty')){orderDraft[ev.target.dataset.id]=Number(ev.target.value);const n=D.catalog.reduce((n,c)=>n+c.price*(orderDraft[c.id]||0),0);document.getElementById('order-total').textContent=won(n)}});
+file.addEventListener('change',async()=>{try{if(!file.files[0])return;state=E.decode(await file.files[0].text());view='work';tool=state.customer?.tool||'look';lens=null;notice='불러왔습니다.';save();render()}catch{message('저장 파일을 읽을 수 없습니다.',true)}finally{file.value=''}});
+document.addEventListener('visibilitychange',()=>{clock=performance.now();save()});window.addEventListener('pagehide',()=>save());
+let lastSave=0;
+setInterval(()=>{const now=performance.now(),dt=Math.max(0,(now-clock)/1000);clock=now;if(!state||document.hidden||view!=='work'||state.phase!=='IDLE'||state.paused)return;const phase=state.phase,logCount=state.activityLog.length;E.tick(state,dt);if(state.phase!==phase){tool='look';lens=null;if(state.phase==='CUSTOMER'){notice='';error=false}save();render();return}if(state.activityLog.length!==logCount){const list=document.getElementById('recent-activity');if(list)list.innerHTML=recentActivity();save()}const cl=document.getElementById('clock'),me=document.getElementById('clock-meter');if(cl)cl.textContent=time(state.minute);if(me)me.style.width=100*(state.minute-C.opening)/(C.closing-C.opening)+'%';if(now-lastSave>1000){save();lastSave=now}},150);
+render();
+})();
+</script></body></html>
